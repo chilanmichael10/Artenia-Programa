@@ -1,0 +1,43 @@
+﻿# Java y Spring Boot
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Angular
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+frontend/coverage/
+
+# Configuraciones privadas
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-secret.properties
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Archivos temporales
+*.tmp
+
+# Configuracion privada de Spring Boot
+backend/src/main/resources/application.properties
+
+# Logs del backend
+backend/*.log
+
+# Archivos compilados
+backend/target/
+
+gestion-productos-app.zip
