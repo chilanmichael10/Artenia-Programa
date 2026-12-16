@@ -1,0 +1,104 @@
+
+/* ==================================================
+   ARTENIA | SISTEMA VISUAL GLOBAL
+   Identidad: Soft Modern Luxury
+   Uso: variables, normalización y accesibilidad
+================================================== */
+
+:root {
+  /* Colores principales */
+  --artenia-ink: #292621;
+  --artenia-dark: #38332D;
+  --artenia-champagne: #C5A77D;
+  --artenia-gold: #AD8A5C;
+  --artenia-gold-dark: #80613E;
+
+  /* Superficies */
+  --artenia-ivory: #F8F6F1;
+  --artenia-cream: #F2EDE5;
+  --artenia-nude: #E8DED1;
+  --artenia-white: #FFFFFF;
+
+  /* Textos */
+  --artenia-text: #342F29;
+  --artenia-muted: #777066;
+  --artenia-text-light: #F8F5EF;
+
+  /* Estados */
+  --artenia-success: #397653;
+  --artenia-danger: #A74646;
+  --artenia-warning: #A47B36;
+
+  /* Bordes y sombras */
+  --artenia-border: #E5DDD1;
+  --artenia-shadow: 0 8px 24px rgba(43, 35, 25, 0.07);
+
+  /* Diseño */
+  --artenia-radius-sm: 6px;
+  --artenia-radius-md: 12px;
+  --artenia-radius-lg: 18px;
+
+  /* Transiciones */
+  --artenia-transition: 250ms ease;
+}
+
+/* Normalización */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Elementos interactivos */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Accesibilidad */
+
+:focus-visible {
+  outline: 2px solid var(--artenia-gold);
+  outline-offset: 3px;
+}
+
+/* Movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

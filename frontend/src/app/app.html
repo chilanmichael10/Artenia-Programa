@@ -1,0 +1,526 @@
+
+@if (!dashboardAbierto) {
+  <header class="header">
+    <div class="top-message">
+      DETALLES QUE HACEN LA DIFERENCIA ✨
+    </div>
+
+    <nav class="navbar">
+      <a class="brand" href="#inicio">
+        ARTENIA
+        <span>ACCESORIOS & ESTILO</span>
+      </a>
+
+      <button class="menu-toggle" (click)="alternarMenu()">
+        ☰
+      </button>
+
+      <div class="nav-links" [class.open]="menuAbierto">
+        <a href="#inicio" (click)="menuAbierto = false">Inicio</a>
+        <a href="#categorias" (click)="menuAbierto = false">Categorías</a>
+        <a href="#coleccion" (click)="menuAbierto = false">Colección</a>
+        <a href="#nosotros" (click)="menuAbierto = false">Nosotros</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#coleccion" class="search-link">Explorar</a>
+
+        @if (usuarioActual) {
+          <span class="user-name">
+            Hola, {{ usuarioActual.nombres }}
+          </span>
+
+          <button class="login-button" (click)="cerrarSesion()">
+            Cerrar sesión
+          </button>
+        } @else {
+          <button class="login-button" (click)="abrirLogin()">
+            Iniciar sesión
+          </button>
+        }
+
+        <a href="#carrito" class="cart">
+          ♡ Carrito
+          <span>{{ cantidadCarrito }}</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <span class="eyebrow">NUEVA COLECCIÓN</span>
+
+        <h1>
+          Tu estilo.<br>
+          Tu esencia.<br>
+          <span>ARTENIA.</span>
+        </h1>
+
+        <p>
+          Accesorios que expresan tu personalidad.
+          Encuentra esos pequeños detalles que hacen
+          único cada momento.
+        </p>
+
+        <a href="#coleccion" class="primary-button">
+          DESCUBRIR COLECCIÓN →
+        </a>
+
+        <div class="hero-note">
+          ✦ Elegancia en cada detalle
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1200"
+          alt="Colección de accesorios elegantes">
+
+        <div class="image-label">
+          <span>ARTENIA</span>
+          <small>ESTILO QUE TE DEFINE</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div>✧ Diseños seleccionados</div>
+      <div>✧ Estilo para cada ocasión</div>
+      <div>✧ Atención personalizada</div>
+    </section>
+
+    <section class="categories-section" id="categorias">
+      <div class="section-heading">
+        <span class="eyebrow">ENCUENTRA TU ESTILO</span>
+        <h2>Explora nuestras categorías</h2>
+        <p>Detalles especiales para complementar tu esencia.</p>
+      </div>
+
+      <div class="category-list">
+        @for (categoria of categorias; track categoria) {
+          <button
+            class="category-button"
+            [class.active]="categoriaSeleccionada === categoria"
+            (click)="seleccionarCategoria(categoria)">
+            {{ categoria }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="products-section" id="coleccion">
+      <div class="products-heading">
+        <div>
+          <span class="eyebrow">SELECCIÓN ARTENIA</span>
+          <h2>Nuestra colección</h2>
+        </div>
+
+        <span class="product-count">
+          {{ productosFiltrados.length }} productos
+        </span>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          placeholder="¿Qué accesorio estás buscando?"
+          (input)="buscarProductos($event)">
+      </div>
+
+      @if (productosFiltrados.length > 0) {
+        <div class="product-grid">
+          @for (producto of productosFiltrados; track producto.id) {
+            <article class="product-card">
+              <div class="product-image">
+                <img [src]="producto.imagen" [alt]="producto.nombre">
+                <span class="product-tag">{{ producto.etiqueta }}</span>
+              </div>
+
+              <div class="product-info">
+                <span class="product-category">
+                  {{ producto.categoria }}
+                </span>
+
+                <h3>{{ producto.nombre }}</h3>
+
+                <div class="product-bottom">
+                  <strong>${{ producto.precio.toFixed(2) }}</strong>
+
+                  <button
+                    class="add-button"
+                    (click)="agregarAlCarrito(producto)">
+                    + Agregar
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-results">
+          No encontramos productos con esa búsqueda.
+        </div>
+      }
+    </section>
+
+    <section class="brand-section" id="nosotros">
+      <span class="eyebrow">SOMOS ARTENIA</span>
+      <h2>La belleza está en los detalles.</h2>
+      <p>
+        Creemos que cada accesorio cuenta una historia.
+        Queremos acompañarte a expresar tu estilo
+        con piezas que reflejen tu personalidad.
+      </p>
+      <a href="#coleccion" class="secondary-button">
+        CONOCE NUESTRA COLECCIÓN
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer" id="carrito">
+    <div class="footer-brand">
+      ARTENIA
+      <span>ACCESORIOS & ESTILO</span>
+    </div>
+
+    <p>Tu estilo, tu esencia, tu momento.</p>
+    <p>© 2026 ARTENIA. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- INICIO DE SESION -->
+  @if (loginAbierto) {
+    <div class="login-overlay" (click)="cerrarLogin()">
+      <section
+        class="login-panel"
+        (click)="$event.stopPropagation()">
+
+        <button class="login-close" (click)="cerrarLogin()">
+          ×
+        </button>
+
+        <span class="eyebrow">BIENVENIDO A ARTENIA</span>
+
+        <h2>Inicia sesión</h2>
+
+        <p class="login-description">
+          Ingresa a tu cuenta y disfruta de nuestra colección.
+        </p>
+
+        <form (submit)="iniciarSesion($event)">
+          <label for="correo">Correo electrónico</label>
+
+          <input
+            id="correo"
+            type="email"
+            placeholder="ejemplo@correo.com"
+            required
+            [value]="loginCorreo"
+            (input)="actualizarCorreo($event)">
+
+          <label for="password">Contraseña</label>
+
+          <input
+            id="password"
+            type="password"
+            placeholder="Ingresa tu contraseña"
+            required
+            [value]="loginPassword"
+            (input)="actualizarPassword($event)">
+
+          <button
+            type="button"
+            class="forgot-password-link"
+            (click)="abrirRecuperacion()">
+            ¿Olvidaste tu contraseña?
+          </button>
+
+          @if (loginError) {
+            <p class="login-error">{{ loginError }}</p>
+          }
+
+          <button
+            class="login-submit"
+            type="submit"
+            [disabled]="loginCargando">
+
+            {{ loginCargando ? 'INGRESANDO...' : 'INICIAR SESIÓN' }}
+          </button>
+        </form>
+
+        <button
+          type="button"
+          class="forgot-password-link"
+          (click)="abrirRegistro()">
+          ¿No tienes cuenta? Crear cuenta
+        </button>
+        <p class="login-footer">
+          ARTENIA · Accesorios & Estilo
+        </p>
+      </section>
+    </div>
+  }
+
+  <!-- REGISTRO DE NUEVOS CLIENTES -->
+  @if (registroAbierto) {
+    <div class="login-overlay" (click)="cerrarRegistro()">
+      <section class="login-panel" (click)="$event.stopPropagation()">
+
+        <button class="login-close" type="button"
+          (click)="cerrarRegistro()">×</button>
+
+        <span class="eyebrow">ÚNETE A ARTENIA</span>
+        <h2>Crear cuenta</h2>
+
+        <p class="login-description">
+          Regístrate y descubre nuestra colección.
+        </p>
+
+        <form (submit)="registrarCuenta($event)">
+
+          <label for="registroNombres">Nombres</label>
+          <input id="registroNombres" type="text"
+            required maxlength="80"
+            [value]="registroNombres"
+            (input)="actualizarRegistroNombres($event)">
+
+          <label for="registroApellidos">Apellidos</label>
+          <input id="registroApellidos" type="text"
+            required maxlength="80"
+            [value]="registroApellidos"
+            (input)="actualizarRegistroApellidos($event)">
+
+          <label for="registroCorreo">Correo electrónico</label>
+          <input id="registroCorreo" type="email"
+            required maxlength="120"
+            [value]="registroCorreo"
+            (input)="actualizarRegistroCorreo($event)">
+
+          <label for="registroTelefono">Teléfono</label>
+          <input id="registroTelefono" type="tel"
+            maxlength="20"
+            [value]="registroTelefono"
+            (input)="actualizarRegistroTelefono($event)">
+
+          <label for="registroPassword">Contraseña</label>
+          <input id="registroPassword" type="password"
+            required minlength="8" maxlength="72"
+            [value]="registroPassword"
+            (input)="actualizarRegistroPassword($event)">
+
+          <label for="registroConfirmarPassword">
+            Confirmar contraseña
+          </label>
+          <input id="registroConfirmarPassword" type="password"
+            required minlength="8" maxlength="72"
+            [value]="registroConfirmarPassword"
+            (input)="actualizarRegistroConfirmarPassword($event)">
+
+          @if (registroError) {
+            <p class="login-error">{{ registroError }}</p>
+          }
+
+          @if (registroMensaje) {
+            <p class="recovery-success">{{ registroMensaje }}</p>
+            <button type="button" class="login-submit"
+              (click)="volverAlLoginDesdeRegistro()">
+              VOLVER A INICIAR SESIÓN
+            </button>
+          } @else {
+            <button class="login-submit" type="submit"
+              [disabled]="registroCargando">
+              {{ registroCargando ? 'CREANDO CUENTA...' : 'CREAR MI CUENTA' }}
+            </button>
+          }
+
+        </form>
+
+        @if (!registroMensaje) {
+          <button type="button" class="forgot-password-link"
+            (click)="volverAlLoginDesdeRegistro()">
+            Ya tengo cuenta · Iniciar sesión
+          </button>
+        }
+
+        <p class="login-footer">ARTENIA · Accesorios & Estilo</p>
+      </section>
+    </div>
+  }
+  <!-- RECUPERACION DE CONTRASEÑA -->
+  @if (recuperacionAbierta) {
+    <div
+      class="login-overlay"
+      (click)="cerrarRecuperacion()">
+
+      <section
+        class="login-panel"
+        (click)="$event.stopPropagation()">
+
+        <button
+          class="login-close"
+          type="button"
+          (click)="cerrarRecuperacion()">
+          ×
+        </button>
+
+        <span class="eyebrow">SEGURIDAD ARTENIA</span>
+
+        <h2>¿Olvidaste tu contraseña?</h2>
+
+        <p class="login-description">
+          Introduce el correo electrónico asociado a tu cuenta.
+          Te enviaremos un enlace para crear una nueva contraseña.
+        </p>
+
+        <form (submit)="solicitarRecuperacion($event)">
+
+          <label for="correoRecuperacion">
+            Correo electrónico
+          </label>
+
+          <input
+            id="correoRecuperacion"
+            type="email"
+            placeholder="ejemplo@correo.com"
+            required
+            autocomplete="email"
+            [value]="recuperacionCorreo"
+            (input)="actualizarCorreoRecuperacion($event)">
+
+          @if (recuperacionError) {
+            <p class="login-error">
+              {{ recuperacionError }}
+            </p>
+          }
+
+          @if (recuperacionMensaje) {
+            <p class="recovery-success" role="status">
+              {{ recuperacionMensaje }}
+            </p>
+          }
+
+          <button
+            class="login-submit"
+            type="submit"
+            [disabled]="recuperacionCargando">
+
+            {{
+              recuperacionCargando
+                ? 'ENVIANDO...'
+                : 'ENVIAR ENLACE'
+            }}
+          </button>
+
+        </form>
+
+        <button
+          type="button"
+          class="forgot-password-link"
+          (click)="volverAlLogin()">
+          Volver al inicio de sesión
+        </button>
+
+        <p class="login-footer">
+          ARTENIA · Accesorios & Estilo
+        </p>
+
+      </section>
+    </div>
+  }
+
+  <!-- RESTABLECIMIENTO DE CONTRASEÑA -->
+  @if (restablecimientoAbierto) {
+    <div class="login-overlay">
+      <section class="login-panel">
+
+        <span class="eyebrow">NUEVA CONTRASEÑA ARTENIA</span>
+
+        <h2>Restablecer contraseña</h2>
+
+        <p class="login-description">
+          Crea una contraseña nueva y segura para volver
+          a disfrutar de ARTENIA.
+        </p>
+
+        <form (submit)="restablecerContrasena($event)">
+
+          <label for="nuevaPassword">
+            Nueva contraseña
+          </label>
+
+          <input
+            id="nuevaPassword"
+            type="password"
+            placeholder="Mínimo 8 caracteres"
+            minlength="8"
+            maxlength="72"
+            autocomplete="new-password"
+            required
+            [value]="nuevaPassword"
+            (input)="actualizarNuevaPassword($event)">
+
+          <label for="confirmarPassword">
+            Confirmar nueva contraseña
+          </label>
+
+          <input
+            id="confirmarPassword"
+            type="password"
+            placeholder="Repite tu contraseña"
+            minlength="8"
+            maxlength="72"
+            autocomplete="new-password"
+            required
+            [value]="confirmarPassword"
+            (input)="actualizarConfirmarPassword($event)">
+
+          @if (restablecimientoError) {
+            <p class="login-error">
+              {{ restablecimientoError }}
+            </p>
+          }
+
+          @if (restablecimientoMensaje) {
+            <p class="recovery-success" role="status">
+              {{ restablecimientoMensaje }}
+            </p>
+
+            <button
+              type="button"
+              class="login-submit"
+              (click)="volverAlLogin()">
+              VOLVER A INICIAR SESIÓN
+            </button>
+          } @else {
+            <button
+              class="login-submit"
+              type="submit"
+              [disabled]="restablecimientoCargando">
+
+              {{
+                restablecimientoCargando
+                  ? 'ACTUALIZANDO...'
+                  : 'ACTUALIZAR CONTRASEÑA'
+              }}
+            </button>
+          }
+
+        </form>
+
+        <p class="login-footer">
+          ARTENIA · Accesorios & Estilo
+        </p>
+
+      </section>
+    </div>
+  }
+}
+
+@if (dashboardAbierto) {
+  <app-admin-dashboard
+    (salir)="cerrarSesion()"
+    (volver)="volverTienda()">
+  </app-admin-dashboard>
+}

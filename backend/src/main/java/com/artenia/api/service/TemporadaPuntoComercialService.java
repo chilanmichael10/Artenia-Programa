@@ -1,3 +1,4 @@
+
 package com.artenia.api.service;
 
 import com.artenia.api.entity.Temporada;
@@ -6,9 +7,12 @@ import com.artenia.api.entity.TemporadaPuntoComercial;
 import com.artenia.api.repository.TemporadaPuntoComercialRepository;
 import com.artenia.api.repository.TemporadaRepository;
 import com.artenia.api.repository.PuntoComercialRepository;
+
 import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class TemporadaPuntoComercialService {
@@ -32,6 +36,12 @@ public class TemporadaPuntoComercialService {
     }
 
     public TemporadaPuntoComercial buscar(Integer id) {
+
+        Objects.requireNonNull(
+            id,
+            "El ID de la asociación es obligatorio"
+        );
+
         return repository.findById(id)
             .orElseThrow(() -> new IllegalArgumentException(
                 "Asociación no encontrada"
@@ -39,28 +49,55 @@ public class TemporadaPuntoComercialService {
     }
 
     public List<TemporadaPuntoComercial> listarPorTemporada(Integer id) {
+
+        Objects.requireNonNull(
+            id,
+            "El ID de la temporada es obligatorio"
+        );
+
         return repository.findByTemporadaIdTemporada(id);
     }
 
     public List<TemporadaPuntoComercial> listarPorPunto(Integer id) {
+
+        Objects.requireNonNull(
+            id,
+            "El ID del punto comercial es obligatorio"
+        );
+
         return repository.findByPuntoComercialIdPuntoComercial(id);
     }
 
     public TemporadaPuntoComercial guardar(
         TemporadaPuntoComercial asociacion
     ) {
+
+        Objects.requireNonNull(
+            asociacion,
+            "Los datos de la asociación son obligatorios"
+        );
+
         if (asociacion.getTemporada() == null ||
             asociacion.getTemporada().getIdTemporada() == null) {
-            throw new IllegalArgumentException("Debe indicar una temporada");
+            throw new IllegalArgumentException(
+                "Debe indicar una temporada"
+            );
         }
 
         if (asociacion.getPuntoComercial() == null ||
             asociacion.getPuntoComercial().getIdPuntoComercial() == null) {
-            throw new IllegalArgumentException("Debe indicar un punto comercial");
+            throw new IllegalArgumentException(
+                "Debe indicar un punto comercial"
+            );
         }
 
-        Integer idTemporada = asociacion.getTemporada().getIdTemporada();
-        Integer idPunto = asociacion.getPuntoComercial().getIdPuntoComercial();
+        Integer idTemporada = Objects.requireNonNull(
+            asociacion.getTemporada().getIdTemporada()
+        );
+
+        Integer idPunto = Objects.requireNonNull(
+            asociacion.getPuntoComercial().getIdPuntoComercial()
+        );
 
         Temporada temporada = temporadaRepository.findById(idTemporada)
             .filter(t -> Boolean.TRUE.equals(t.getEstado()))
@@ -104,6 +141,12 @@ public class TemporadaPuntoComercialService {
         Integer id,
         TemporadaPuntoComercial datos
     ) {
+
+        Objects.requireNonNull(
+            datos,
+            "Los datos de actualización son obligatorios"
+        );
+
         TemporadaPuntoComercial asociacion = buscar(id);
 
         BigDecimal presupuesto = datos.getPresupuesto() == null
@@ -124,8 +167,11 @@ public class TemporadaPuntoComercialService {
         Integer id,
         Boolean estado
     ) {
+
         if (estado == null) {
-            throw new IllegalArgumentException("Debe indicar el estado");
+            throw new IllegalArgumentException(
+                "Debe indicar el estado"
+            );
         }
 
         TemporadaPuntoComercial asociacion = buscar(id);

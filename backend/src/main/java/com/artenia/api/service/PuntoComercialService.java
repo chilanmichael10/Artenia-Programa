@@ -4,6 +4,7 @@ import com.artenia.api.entity.PuntoComercial;
 import com.artenia.api.repository.PuntoComercialRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class PuntoComercialService {
@@ -23,10 +24,16 @@ public class PuntoComercialService {
     }
 
     public PuntoComercial buscar(Integer id) {
-        return repository.findById(id)
-            .orElseThrow(() -> new IllegalArgumentException(
-                "Punto comercial no encontrado"
-            ));
+
+    Objects.requireNonNull(
+        id,
+        "El ID del punto comercial es obligatorio"
+    );
+
+    return repository.findById(id)
+        .orElseThrow(() -> new IllegalArgumentException(
+            "Punto comercial no encontrado"
+        ));
     }
 
     public List<PuntoComercial> listarPorTipo(String tipo) {

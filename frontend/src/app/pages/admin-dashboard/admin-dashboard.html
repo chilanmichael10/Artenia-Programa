@@ -1,0 +1,886 @@
+﻿
+<div class="admin-layout">
+
+  <aside class="sidebar">
+
+    <div class="admin-brand">
+      ARTENIA
+      <span>ADMINISTRACIÃ“N</span>
+    </div>
+
+    <div class="admin-profile">
+      <div class="profile-avatar">M</div>
+      <div>
+        <strong>Maritza Chilan</strong>
+        <small>Administradora</small>
+      </div>
+    </div>
+
+    <span class="menu-title">MENÃš PRINCIPAL</span>
+
+    <nav class="admin-menu">
+      @for (item of menu; track item.nombre) {
+        <button
+          [class.active]="seccionActual === item.nombre"
+          (click)="seleccionarSeccion(item.nombre)">
+          <span class="menu-icon">{{ item.icono }}</span>
+          {{ item.nombre }}
+        </button>
+      }
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button (click)="volver.emit()">â† Volver a la tienda</button>
+      <button class="logout-button" (click)="salir.emit()">
+        â†ª Cerrar sesiÃ³n
+      </button>
+    </div>
+
+  </aside>
+
+  <main class="admin-main">
+
+    <header class="admin-header">
+      <div>
+        <span class="eyebrow">PANEL DE CONTROL</span>
+        <h1>{{ seccionActual }}</h1>
+      </div>
+
+      <div class="header-user">
+        <span>Administradora</span>
+        <div class="small-avatar">M</div>
+      </div>
+    </header>
+
+    @if (seccionActual === 'Resumen') {
+
+      <section class="welcome-section">
+        <div>
+          <span class="eyebrow">BIENVENIDA A ARTENIA</span>
+          <h2>Hola, Maritza ðŸ‘‹</h2>
+          <p>
+            Desde aquÃ­ puedes administrar tu tienda,
+            organizar tus productos y controlar tus pedidos.
+          </p>
+        </div>
+        <div class="welcome-decoration">ARTENIA</div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span>PRODUCTOS</span>
+          <strong>{{ productos.length }}</strong>
+          <small>CatÃ¡logo cargado</small>
+        </article>
+        <article class="stat-card">
+          <span>PEDIDOS</span>
+          <strong>â€”</strong>
+          <small>Pedidos por gestionar</small>
+        </article>
+        <article class="stat-card">
+          <span>VENTAS</span>
+          <strong>â€”</strong>
+          <small>Resumen comercial</small>
+        </article>
+        <article class="stat-card">
+          <span>INVENTARIO</span>
+          <strong>â€”</strong>
+          <small>Existencias disponibles</small>
+        </article>
+      </section>
+
+      <section class="management-section">
+        <div class="section-title">
+          <div>
+            <span class="eyebrow">GESTIÃ“N COMERCIAL</span>
+            <h2>AdministraciÃ³n de tu tienda</h2>
+          </div>
+        </div>
+        <div class="management-grid">
+          @for (item of menu.slice(1); track item.nombre) {
+            <button
+              class="management-card"
+              (click)="seleccionarSeccion(item.nombre)">
+              <span class="management-icon">{{ item.icono }}</span>
+              <strong>{{ item.nombre }}</strong>
+              <small>Administrar {{ item.nombre.toLowerCase() }}</small>
+              <span class="management-arrow">â†’</span>
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="admin-note">
+        <strong>AdministraciÃ³n ARTENIA</strong>
+        <p>Control comercial de productos, pedidos e inventario.</p>
+      </section>
+
+    } @else if (seccionActual === 'Productos') {
+
+      <section class="products-section">
+        <div class="products-heading">
+          <div>
+            <span class="eyebrow">CATÃLOGO COMERCIAL</span>
+            <h2>Productos ARTENIA</h2>
+            <p>Administra tus accesorios, precios y rentabilidad.</p>
+          </div>
+          <button class="primary-button" (click)="abrirFormulario()">
+            + Nuevo producto
+          </button>
+        </div>
+
+        @if (mensaje) {
+          <div class="success-message">{{ mensaje }}</div>
+        }
+        @if (error) {
+          <div class="error-message">{{ error }}</div>
+        }
+
+        <div class="product-summary">
+          <article>
+            <span>PRODUCTOS ACTIVOS</span>
+            <strong>{{ productos.length }}</strong>
+            <small>Productos registrados</small>
+          </article>
+          <article>
+            <span>REFERENCIAS EN CATÃLOGO</span>
+            <strong>{{ productos.length }}</strong>
+            <small>Accesorios registrados</small>
+          </article>
+          <article>
+            <span>GESTIÃ“N COMERCIAL</span>
+            <strong>ARTENIA</strong>
+            <small>Control de productos</small>
+          </article>
+        </div>
+
+        @if (mostrarFormulario) {
+          <section class="product-form">
+            <div class="form-heading">
+              <div>
+                <span class="eyebrow">INFORMACIÃ“N COMERCIAL</span>
+                <h3>
+                  {{ productoEditando !== null ? 'Editar producto' : 'Registrar nuevo producto' }}
+                </h3>
+              </div>
+              <button
+                type="button"
+                class="close-button"
+                (click)="cancelarFormulario()">
+                Ã—
+              </button>
+            </div>
+
+            <form (ngSubmit)="guardarProducto()">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label>Nombre del producto *</label>
+                  <input
+                    type="text"
+                    name="nombre"
+                    [(ngModel)]="formulario.nombre"
+                    placeholder="Ej. Collar de perlas"
+                    required>
+                </div>
+
+                <div class="form-field">
+                  <label>CategorÃ­a</label>
+                  <select name="categoria" [(ngModel)]="formulario.categoria">
+                    <option [ngValue]="null">Seleccionar categorÃ­a</option>
+                    @for (categoria of categorias; track categoria.idCategoria) {
+                      <option [ngValue]="categoria">{{ categoria.nombre }}</option>
+                    }
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label>Precio de venta ($) *</label>
+                  <input
+                    type="number"
+                    name="precio"
+                    [(ngModel)]="formulario.precio"
+                    min="0.01"
+                    step="0.01"
+                    required>
+                  <small>Valor que pagarÃ¡ el cliente.</small>
+                </div>
+
+                <div class="form-field">
+                  <label>Costo de adquisiciÃ³n ($)</label>
+                  <input
+                    type="number"
+                    name="costo"
+                    [(ngModel)]="formulario.costo"
+                    min="0"
+                    step="0.01">
+                  <small>Valor que ARTENIA paga por adquirir el producto.</small>
+                </div>
+
+                <div class="form-field full-width">
+                  <label>DescripciÃ³n</label>
+                  <textarea
+                    name="descripcion"
+                    [(ngModel)]="formulario.descripcion"
+                    rows="3"
+                    placeholder="Describe las caracterÃ­sticas del accesorio"></textarea>
+                </div>
+
+                <div class="form-field full-width">
+                  <label>URL de la fotografÃ­a</label>
+                  <input
+                    type="url"
+                    name="imagenUrl"
+                    [(ngModel)]="formulario.imagenUrl"
+                    placeholder="https://...">
+                  <small>En esta etapa utilizamos una direcciÃ³n de imagen. DespuÃ©s implementaremos la carga directa.</small>
+                </div>
+              </div>
+
+              @if (formulario.imagenUrl) {
+                <div class="image-preview">
+                  <img
+                    [src]="formulario.imagenUrl"
+                    alt="Vista previa del producto"
+                    (error)="formulario.imagenUrl = ''">
+                </div>
+              }
+
+              <div class="form-actions">
+                <button
+                  type="button"
+                  class="secondary-button"
+                  (click)="cancelarFormulario()">
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  class="primary-button"
+                  [disabled]="guardando">
+                  {{ guardando
+                    ? 'Guardando...'
+                    : productoEditando !== null
+                      ? 'Actualizar producto'
+                      : 'Guardar producto' }}
+                </button>
+              </div>
+            </form>
+          </section>
+        }
+
+        <section class="products-catalog">
+          <div class="catalog-heading">
+            <div>
+              <span class="eyebrow">INVENTARIO COMERCIAL</span>
+              <h3>Tu colecciÃ³n de productos</h3>
+              <p>Consulta los costos, precios y rentabilidad de cada accesorio.</p>
+            </div>
+            <button
+              class="secondary-button"
+              (click)="cargarProductos()"
+              [disabled]="cargando">
+              â†» Actualizar catÃ¡logo
+            </button>
+          </div>
+
+          @if (cargando) {
+            <div class="catalog-state">
+              <span>â—‡</span>
+              <p>Cargando productos...</p>
+            </div>
+          } @else if (productos.length === 0) {
+            <div class="catalog-state">
+              <span>â—‡</span>
+              <h3>Tu catÃ¡logo estÃ¡ esperando</h3>
+              <p>Registra tu primer accesorio para comenzar.</p>
+              <button class="primary-button" (click)="abrirFormulario()">
+                + Registrar producto
+              </button>
+            </div>
+          } @else {
+            <div class="product-admin-grid">
+              @for (producto of productos; track producto.idProducto) {
+                <article class="product-admin-card">
+                  <div class="admin-product-image">
+                    @if (producto.imagenUrl) {
+                      <img [src]="producto.imagenUrl" [alt]="producto.nombre">
+                    } @else {
+                      <div class="admin-no-image">
+                        <span>â—‡</span>
+                        <small>Sin fotografÃ­a</small>
+                      </div>
+                    }
+                    <span class="product-status">ACTIVO</span>
+                  </div>
+
+                  <div class="admin-product-content">
+                    <span class="admin-product-category">
+                      {{ producto.categoria?.nombre || 'Sin categorÃ­a' }}
+                    </span>
+                    <h4>{{ producto.nombre }}</h4>
+                    <p class="admin-product-description">
+                      {{ producto.descripcion || 'Sin descripciÃ³n registrada.' }}
+                    </p>
+
+                    <div class="admin-price-grid">
+                      <div>
+                        <small>COSTO</small>
+                        <strong>${{ (producto.costo ?? 0) | number:'1.2-2' }}</strong>
+                      </div>
+                      <div>
+                        <small>PRECIO DE VENTA</small>
+                        <strong class="selling-price">
+                          ${{ producto.precio | number:'1.2-2' }}
+                        </strong>
+                      </div>
+                    </div>
+
+                    <div class="product-profit">
+                      <div>
+                        <small>GANANCIA BRUTA UNITARIA</small>
+                        <strong>
+                          ${{ (producto.precio - (producto.costo ?? 0)) | number:'1.2-2' }}
+                        </strong>
+                      </div>
+                      <div>
+                        <small>MARGEN BRUTO</small>
+                        <strong>
+                          {{ producto.precio > 0
+                            ? ((producto.precio - (producto.costo ?? 0)) / producto.precio * 100 | number:'1.1-1')
+                            : '0.0' }}%
+                        </strong>
+                      </div>
+                    </div>
+
+                    <div class="admin-product-actions">
+                      <button
+                        class="edit-button"
+                        (click)="editarProducto(producto)">
+                        âœŽ Editar
+                      </button>
+                      <button
+                        class="delete-button"
+                        (click)="desactivarProducto(producto)">
+                        Desactivar
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              }
+            </div>
+          }
+        </section>
+      </section>
+
+    } @else if (seccionActual === 'CategorÃ­as') {
+
+      <section class="products-section">
+        <div class="products-heading">
+          <div>
+            <span class="eyebrow">ORGANIZACIÃ“N COMERCIAL</span>
+            <h2>Administrar categorÃ­as</h2>
+            <p>Organiza los accesorios de ARTENIA por tipo y estilo.</p>
+          </div>
+          <button
+            class="primary-button"
+            (click)="abrirFormularioCategoria()">
+            + Nueva categorÃ­a
+          </button>
+        </div>
+
+        @if (mensaje) {
+          <div class="success-message">{{ mensaje }}</div>
+        }
+        @if (error) {
+          <div class="error-message">{{ error }}</div>
+        }
+
+        @if (mostrarFormularioCategoria) {
+          <section class="product-form">
+            <div class="form-heading">
+              <h3>
+                {{ categoriaEditando !== null ? 'Editar categorÃ­a' : 'Registrar categorÃ­a' }}
+              </h3>
+              <button
+                type="button"
+                class="close-button"
+                (click)="cancelarFormularioCategoria()">
+                Ã—
+              </button>
+            </div>
+
+            <form (ngSubmit)="guardarCategoria()">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label>Nombre de la categorÃ­a *</label>
+                  <input
+                    type="text"
+                    name="nombreCategoria"
+                    [(ngModel)]="formularioCategoria.nombre"
+                    placeholder="Ej. Collares"
+                    required>
+                </div>
+                <div class="form-field">
+                  <label>DescripciÃ³n</label>
+                  <input
+                    type="text"
+                    name="descripcionCategoria"
+                    [(ngModel)]="formularioCategoria.descripcion"
+                    placeholder="Describe esta categorÃ­a">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button
+                  type="button"
+                  class="secondary-button"
+                  (click)="cancelarFormularioCategoria()">
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  class="primary-button"
+                  [disabled]="guardandoCategoria">
+                  {{ guardandoCategoria
+                    ? 'Guardando...'
+                    : categoriaEditando !== null
+                      ? 'Actualizar categorÃ­a'
+                      : 'Guardar categorÃ­a' }}
+                </button>
+              </div>
+            </form>
+          </section>
+        }
+
+        <section class="products-table-section">
+          <div class="table-heading">
+            <h3>CategorÃ­as registradas</h3>
+            <button
+              class="secondary-button"
+              (click)="cargarCategoriasAdmin()"
+              [disabled]="cargandoCategorias">
+              â†» Actualizar
+            </button>
+          </div>
+
+          @if (cargandoCategorias) {
+            <p class="empty-message">Cargando categorÃ­as...</p>
+          } @else if (categoriasAdmin.length === 0) {
+            <div class="empty-message">
+              <span>â—‡</span>
+              <h3>No hay categorÃ­as registradas</h3>
+              <p>Registra la primera categorÃ­a de ARTENIA.</p>
+            </div>
+          } @else {
+            <div class="table-responsive">
+              <table class="products-table">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>DescripciÃ³n</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (categoria of categoriasAdmin; track categoria.idCategoria) {
+                    <tr>
+                      <td><strong>{{ categoria.nombre }}</strong></td>
+                      <td>{{ categoria.descripcion || 'Sin descripciÃ³n' }}</td>
+                      <td>
+                        <span
+                          [class.category-active]="categoria.estado"
+                          [class.category-inactive]="!categoria.estado">
+                          {{ categoria.estado ? 'Activa' : 'Inactiva' }}
+                        </span>
+                      </td>
+                      <td>
+                        <div class="table-actions">
+                          <button
+                            type="button"
+                            class="edit-button"
+                            (click)="editarCategoria(categoria)">
+                            Editar
+                          </button>
+                          <button
+                            type="button"
+                            [class.edit-button]="!categoria.estado"
+                            [class.delete-button]="categoria.estado"
+                            (click)="cambiarEstadoCategoria(categoria)">
+                            {{ categoria.estado ? 'Desactivar' : 'Reactivar' }}
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </section>
+      </section>
+
+
+    } @else if (seccionActual === 'Inventario') {
+
+      <section class="products-section">
+
+        <div class="products-heading">
+          <div>
+            <span class="eyebrow">CONTROL DE EXISTENCIAS</span>
+            <h2>Inventario ARTENIA</h2>
+            <p>Administra las existencias y movimientos de tus productos.</p>
+          </div>
+
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="cargarInventario(); cargarMovimientos()"
+            [disabled]="cargandoInventario || cargandoMovimientos">
+            â†» Actualizar inventario
+          </button>
+        </div>
+
+        @if (mensaje) {
+          <div class="success-message">{{ mensaje }}</div>
+        }
+
+        @if (error) {
+          <div class="error-message">{{ error }}</div>
+        }
+
+        <div class="product-summary">
+
+          <article>
+            <span>PRODUCTOS CON INVENTARIO</span>
+            <strong>{{ inventarios.length }}</strong>
+            <small>Registros de existencias</small>
+          </article>
+
+          <article>
+            <span>UNIDADES DISPONIBLES</span>
+            <strong>
+              {{ inventarios.reduce((total, item) => total + item.stockActual, 0) }}
+            </strong>
+            <small>Existencias actuales</small>
+          </article>
+
+          <article>
+            <span>MOVIMIENTOS REGISTRADOS</span>
+            <strong>{{ movimientos.length }}</strong>
+            <small>Entradas, salidas y ajustes</small>
+          </article>
+
+        </div>
+
+        @if (mostrarFormularioMovimiento) {
+
+          <section class="product-form">
+
+            <div class="form-heading">
+              <div>
+                <span class="eyebrow">CONTROL DE MERCADERÃA</span>
+                <h3>
+                  {{
+                    tipoMovimiento === 'ENTRADA'
+                      ? 'Registrar entrada'
+                      : tipoMovimiento === 'SALIDA'
+                        ? 'Registrar salida'
+                        : 'Ajustar existencias'
+                  }}
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                class="close-button"
+                (click)="cancelarMovimiento()">
+                Ã—
+              </button>
+            </div>
+
+            <form (ngSubmit)="registrarMovimiento()">
+
+              <div class="form-grid">
+
+                <div class="form-field">
+                  <label>Tipo de movimiento</label>
+                  <input
+                    type="text"
+                    [value]="tipoMovimiento"
+                    readonly>
+                </div>
+
+                <div class="form-field">
+                  <label>
+                    {{
+                      tipoMovimiento === 'AJUSTE'
+                        ? 'Stock final correcto *'
+                        : 'Cantidad de unidades *'
+                    }}
+                  </label>
+
+                  <input
+                    type="number"
+                    name="cantidadMovimiento"
+                    [(ngModel)]="formularioMovimiento.cantidad"
+                    min="1"
+                    step="1"
+                    required>
+                </div>
+
+                <div class="form-field full-width">
+                  <label>Motivo del movimiento *</label>
+                  <textarea
+                    name="motivoMovimiento"
+                    [(ngModel)]="formularioMovimiento.motivo"
+                    rows="3"
+                    placeholder="Ej. Compra de nueva mercaderÃ­a"
+                    required>
+                  </textarea>
+                </div>
+
+              </div>
+
+              @if (tipoMovimiento === 'AJUSTE') {
+                <small>
+                  El ajuste establecerÃ¡ la cantidad indicada como el nuevo stock total.
+                </small>
+              }
+
+              <div class="form-actions">
+
+                <button
+                  type="button"
+                  class="secondary-button"
+                  (click)="cancelarMovimiento()">
+                  Cancelar
+                </button>
+
+                <button
+                  type="submit"
+                  class="primary-button"
+                  [disabled]="guardandoMovimiento">
+                  {{
+                    guardandoMovimiento
+                      ? 'Procesando...'
+                      : 'Confirmar movimiento'
+                  }}
+                </button>
+
+              </div>
+
+            </form>
+
+          </section>
+
+        }
+
+        <section class="products-table-section">
+
+          <div class="table-heading">
+            <h3>Existencias por producto</h3>
+          </div>
+
+          @if (cargandoInventario) {
+
+            <p class="empty-message">Cargando inventario...</p>
+
+          } @else if (inventarios.length === 0) {
+
+            <div class="empty-message">
+              <span>â—‡</span>
+              <h3>No hay inventarios registrados</h3>
+              <p>Los productos deberÃ¡n tener un registro de inventario.</p>
+            </div>
+
+          } @else {
+
+            <div class="table-responsive">
+
+              <table class="products-table">
+
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Stock actual</th>
+                    <th>Stock mÃ­nimo</th>
+                    <th>UbicaciÃ³n</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+
+                  @for (item of inventarios; track item.idInventario) {
+
+                    <tr>
+
+                      <td>
+                        <strong>
+                          {{ item.producto?.nombre || 'Producto sin nombre' }}
+                        </strong>
+                      </td>
+
+                      <td>
+                        <strong>{{ item.stockActual }}</strong>
+                      </td>
+
+                      <td>{{ item.stockMinimo }}</td>
+
+                      <td>{{ item.ubicacion || 'Sin ubicaciÃ³n' }}</td>
+
+                      <td>
+                        <span
+                          [class.category-active]="item.stockActual > item.stockMinimo"
+                          [class.category-inactive]="item.stockActual <= item.stockMinimo">
+                          {{
+                            item.stockActual <= item.stockMinimo
+                              ? 'Stock bajo'
+                              : 'Disponible'
+                          }}
+                        </span>
+                      </td>
+
+                      <td>
+                        <div class="table-actions">
+
+                          <button
+                            type="button"
+                            class="edit-button"
+                            (click)="abrirFormularioMovimiento(item, 'ENTRADA')">
+                            + Entrada
+                          </button>
+
+                          <button
+                            type="button"
+                            class="edit-button"
+                            [disabled]="item.stockActual === 0"
+                            (click)="abrirFormularioMovimiento(item, 'SALIDA')">
+                            âˆ’ Salida
+                          </button>
+
+                          <button
+                            type="button"
+                            class="edit-button"
+                            (click)="abrirFormularioMovimiento(item, 'AJUSTE')">
+                            Ajustar
+                          </button>
+
+                        </div>
+                      </td>
+
+                    </tr>
+
+                  }
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          }
+
+        </section>
+
+        <section class="products-table-section">
+
+          <div class="table-heading">
+            <h3>Historial de movimientos</h3>
+          </div>
+
+          @if (cargandoMovimientos) {
+
+            <p class="empty-message">Cargando movimientos...</p>
+
+          } @else if (movimientos.length === 0) {
+
+            <div class="empty-message">
+              No existen movimientos registrados.
+            </div>
+
+          } @else {
+
+            <div class="table-responsive">
+
+              <table class="products-table">
+
+                <thead>
+                  <tr>
+                    <th>N.Âº</th>
+                    <th>Producto</th>
+                    <th>Movimiento</th>
+                    <th>Cantidad</th>
+                    <th>Motivo</th>
+                    <th>Fecha</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+
+                  @for (movimiento of movimientos; track movimiento.idMovimiento) {
+
+                    <tr>
+
+                      <td>{{ movimiento.idMovimiento }}</td>
+
+                      <td>
+                        {{ movimiento.inventario?.producto?.nombre || 'Producto' }}
+                      </td>
+
+                      <td>
+                        <strong>{{ movimiento.tipoMovimiento }}</strong>
+                      </td>
+
+                      <td>{{ movimiento.cantidad }}</td>
+
+                      <td>{{ movimiento.motivo || 'Sin motivo' }}</td>
+
+                      <td>
+                        {{
+                          movimiento.fechaMovimiento
+                            ? (movimiento.fechaMovimiento | date:'dd/MM/yyyy HH:mm')
+                            : 'Sin fecha'
+                        }}
+                      </td>
+
+                    </tr>
+
+                  }
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          }
+
+        </section>
+
+      </section>
+
+    } @else {
+
+      <section class="module-placeholder">
+        <span class="module-icon">â—‡</span>
+        <h2>{{ seccionActual }}</h2>
+        <p>
+          AquÃ­ construiremos el mÃ³dulo de
+          {{ seccionActual.toLowerCase() }}.
+        </p>
+        <p>
+          La informaciÃ³n se conectarÃ¡ con el backend
+          y PostgreSQL.
+        </p>
+        <button (click)="seleccionarSeccion('Resumen')">
+          â† Volver al resumen
+        </button>
+      </section>
+
+    }
+
+
+  </main>
+</div>

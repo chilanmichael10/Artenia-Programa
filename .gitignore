@@ -41,3 +41,26 @@ backend/*.log
 backend/target/
 
 gestion-productos-app.zip
+
+# Respaldos y archivos de revision
+backup-*/
+*.zip
+ARTENIA_REVISION_CSS.txt
+Estructura_ARTENIA.txt
+revision_productos.txt
+error-inicio-backend.txt
+
+# Archivos locales de configuracion
+.env
+.env.*
+
+# Copias de seguridad locales
+*.backup
+*.backup-*
+*.bak
+backup-*/
+
+# Archivos auxiliares
+limpiar-admin.js
+
+frontend/src/app/admin-dashboard.css

@@ -4,6 +4,7 @@ import com.artenia.api.entity.Temporada;
 import com.artenia.api.repository.TemporadaRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class TemporadaService {
@@ -31,10 +32,16 @@ public class TemporadaService {
     }
 
     public Temporada buscar(Integer id) {
-        return repository.findById(id)
-            .orElseThrow(() -> new IllegalArgumentException(
-                "Temporada no encontrada"
-            ));
+
+    Objects.requireNonNull(
+        id,
+        "El ID de la temporada es obligatorio"
+    );
+
+    return repository.findById(id)
+        .orElseThrow(() -> new IllegalArgumentException(
+            "Temporada no encontrada"
+        ));
     }
 
     public List<Temporada> listarPorTipo(String tipo) {

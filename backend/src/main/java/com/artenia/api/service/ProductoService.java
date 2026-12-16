@@ -1,11 +1,15 @@
+
 package com.artenia.api.service;
 
 import com.artenia.api.entity.Categoria;
 import com.artenia.api.entity.Producto;
 import com.artenia.api.repository.CategoriaRepository;
 import com.artenia.api.repository.ProductoRepository;
+
 import org.springframework.stereotype.Service;
+
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class ProductoService {
@@ -26,6 +30,12 @@ public class ProductoService {
     }
 
     public Producto buscar(Integer id) {
+
+        Objects.requireNonNull(
+            id,
+            "El ID del producto es obligatorio"
+        );
+
         return repository.findById(id)
             .filter(producto -> Boolean.TRUE.equals(producto.getEstado()))
             .orElseThrow(() -> new IllegalArgumentException(
@@ -35,9 +45,16 @@ public class ProductoService {
 
     public Producto guardar(Producto producto) {
 
+        Objects.requireNonNull(
+            producto,
+            "Los datos del producto son obligatorios"
+        );
+
         if (producto.getNombre() == null ||
             producto.getNombre().isBlank()) {
-            throw new IllegalArgumentException("El nombre es obligatorio");
+            throw new IllegalArgumentException(
+                "El nombre es obligatorio"
+            );
         }
 
         if (producto.getPrecio() == null ||
@@ -53,14 +70,18 @@ public class ProductoService {
         if (producto.getCategoria() != null &&
             producto.getCategoria().getIdCategoria() != null) {
 
-            Integer idCategoria = producto.getCategoria().getIdCategoria();
+            Integer idCategoria = Objects.requireNonNull(
+                producto.getCategoria().getIdCategoria()
+            );
 
-            Categoria categoria = categoriaRepository.findById(idCategoria)
+            Categoria categoria = categoriaRepository
+                .findById(idCategoria)
                 .orElseThrow(() -> new IllegalArgumentException(
                     "Categoría no encontrada"
                 ));
 
             producto.setCategoria(categoria);
+
         } else {
             producto.setCategoria(null);
         }
@@ -73,6 +94,12 @@ public class ProductoService {
     }
 
     public Producto actualizar(Integer id, Producto datos) {
+
+        Objects.requireNonNull(
+            datos,
+            "Los datos de actualización son obligatorios"
+        );
+
         Producto producto = buscar(id);
 
         producto.setNombre(datos.getNombre());
@@ -86,8 +113,10 @@ public class ProductoService {
     }
 
     public void eliminar(Integer id) {
+
         Producto producto = buscar(id);
         producto.setEstado(false);
+
         repository.save(producto);
     }
 }

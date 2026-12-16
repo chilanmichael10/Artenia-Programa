@@ -1,8 +1,10 @@
+
 package com.artenia.api.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -14,6 +16,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.List;
 
 @Configuration
+@EnableMethodSecurity
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtFilter;
@@ -37,18 +40,46 @@ public class SecurityConfig {
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+
                 .requestMatchers(
                     "/api/inicio",
                     "/api/usuarios/registro",
                     "/api/usuarios/login"
                 ).permitAll()
+
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
                 .requestMatchers(HttpMethod.GET,
                     "/api/productos", "/api/productos/**",
                     "/api/categorias", "/api/categorias/**"
                 ).permitAll()
-                .requestMatchers("/api/roles/**").hasRole("ADMINISTRADOR")
-                .requestMatchers("/api/usuarios/**").hasRole("ADMINISTRADOR")
+
+                .requestMatchers(HttpMethod.POST,
+                    "/api/productos", "/api/productos/**",
+                    "/api/categorias", "/api/categorias/**"
+                ).hasRole("ADMINISTRADOR")
+
+                .requestMatchers(HttpMethod.PUT,
+                    "/api/productos/**",
+                    "/api/categorias/**"
+                ).hasRole("ADMINISTRADOR")
+
+                .requestMatchers(HttpMethod.DELETE,
+                    "/api/productos/**",
+                    "/api/categorias/**"
+                ).hasRole("ADMINISTRADOR")
+
+                .requestMatchers("/api/roles/**")
+                    .hasRole("ADMINISTRADOR")
+
+                 .requestMatchers(
+                    "/api/usuarios/recuperar-contrasena",
+                    "/api/usuarios/restablecer-contrasena"
+                ).permitAll()
+
+                .requestMatchers("/api/usuarios/**")
+                    .hasRole("ADMINISTRADOR")
+
                 .anyRequest().authenticated()
             )
             .addFilterBefore(
@@ -61,18 +92,29 @@ public class SecurityConfig {
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
+
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:5173"));
-        config.setAllowedMethods(
-            List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
-        );
-        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+
+        config.setAllowedOrigins(List.of(
+            "http://localhost:4200",
+            "http://localhost:5173"
+        ));
+
+        config.setAllowedMethods(List.of(
+            "GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"
+        ));
+
+        config.setAllowedHeaders(List.of(
+            "Authorization", "Content-Type"
+        ));
+
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
             new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration("/**", config);
+
         return source;
     }
 }

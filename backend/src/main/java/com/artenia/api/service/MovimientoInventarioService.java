@@ -1,12 +1,17 @@
+
 package com.artenia.api.service;
 
 import com.artenia.api.entity.Inventario;
 import com.artenia.api.entity.MovimientoInventario;
 import com.artenia.api.repository.InventarioRepository;
 import com.artenia.api.repository.MovimientoInventarioRepository;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
 
 @Service
 public class MovimientoInventarioService {
@@ -27,70 +32,121 @@ public class MovimientoInventarioService {
     }
 
     public MovimientoInventario buscar(Integer id) {
-        return repository.findById(id)
-            .orElseThrow(() -> new IllegalArgumentException(
-                "Movimiento no encontrado"
-            ));
+
+    Objects.requireNonNull(
+        id,
+        "El ID del movimiento es obligatorio"
+    );
+
+    return repository.findById(id)
+        .orElseThrow(() -> new IllegalArgumentException(
+            "Movimiento no encontrado"
+        ));
     }
 
     public List<MovimientoInventario> listarPorInventario(Integer id) {
+        if (id == null) {
+            throw new IllegalArgumentException(
+                "Debe indicar el inventario"
+            );
+        }
+
         return repository.findByInventarioIdInventario(id);
     }
 
     @Transactional
-    public MovimientoInventario registrar(MovimientoInventario movimiento) {
+    public MovimientoInventario registrar(
+        MovimientoInventario movimiento
+    ) {
+
+        if (movimiento == null) {
+            throw new IllegalArgumentException(
+                "Debe proporcionar los datos del movimiento"
+            );
+        }
 
         if (movimiento.getInventario() == null ||
             movimiento.getInventario().getIdInventario() == null) {
-            throw new IllegalArgumentException("Debe indicar el inventario");
+            throw new IllegalArgumentException(
+                "Debe indicar el inventario"
+            );
         }
 
         if (movimiento.getCantidad() == null ||
             movimiento.getCantidad() <= 0) {
-            throw new IllegalArgumentException("La cantidad debe ser mayor que cero");
+            throw new IllegalArgumentException(
+                "La cantidad debe ser mayor que cero"
+            );
         }
 
-        if (movimiento.getTipoMovimiento() == null) {
-            throw new IllegalArgumentException("Debe indicar el tipo de movimiento");
+        if (movimiento.getTipoMovimiento() == null ||
+            movimiento.getTipoMovimiento().isBlank()) {
+            throw new IllegalArgumentException(
+                "Debe indicar el tipo de movimiento"
+            );
         }
 
-        String tipo = movimiento.getTipoMovimiento().toUpperCase();
+        String tipo = movimiento.getTipoMovimiento()
+            .trim()
+            .toUpperCase(Locale.ROOT);
 
         if (!tipo.equals("ENTRADA") &&
             !tipo.equals("SALIDA") &&
             !tipo.equals("AJUSTE")) {
-            throw new IllegalArgumentException("Tipo de movimiento no válido");
+            throw new IllegalArgumentException(
+                "Tipo de movimiento no válido"
+            );
         }
 
-        Inventario inventario = inventarioRepository.findById(
-            movimiento.getInventario().getIdInventario()
-        ).orElseThrow(() -> new IllegalArgumentException(
-            "Inventario no encontrado"
-        ));
+        Integer idInventario =
+            movimiento.getInventario().getIdInventario();
 
-        int stock = inventario.getStockActual();
+        Inventario inventario = inventarioRepository
+            .buscarPorIdConBloqueo(idInventario)
+            .orElseThrow(() -> new IllegalArgumentException(
+                "Inventario no encontrado"
+            ));
+
+        Integer stockActual = inventario.getStockActual();
+
+        if (stockActual == null || stockActual < 0) {
+            throw new IllegalStateException(
+                "El stock actual del inventario no es válido"
+            );
+        }
+
         int cantidad = movimiento.getCantidad();
+        int nuevoStock;
 
         switch (tipo) {
+
             case "ENTRADA":
-                stock += cantidad;
+                nuevoStock = Math.addExact(stockActual, cantidad);
                 break;
 
             case "SALIDA":
-                if (cantidad > stock) {
+                if (cantidad > stockActual) {
                     throw new IllegalArgumentException(
                         "Stock insuficiente para realizar la salida"
                     );
                 }
-                stock -= cantidad;
+
+                nuevoStock = stockActual - cantidad;
                 break;
 
             case "AJUSTE":
-                stock = cantidad;
+                // La cantidad representa el stock físico final.
+                nuevoStock = cantidad;
                 break;
+
+            default:
+                throw new IllegalArgumentException(
+                    "Tipo de movimiento no válido"
+                );
         }
 
-        inventario.setStockActual(stock);
+        inventario.setStockActual(nuevoStock);
+
         inventarioRepository.save(inventario);
 
         movimiento.setInventario(inventario);

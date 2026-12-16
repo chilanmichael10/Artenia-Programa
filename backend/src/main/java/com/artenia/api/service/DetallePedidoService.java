@@ -1,3 +1,4 @@
+
 package com.artenia.api.service;
 
 import com.artenia.api.entity.DetallePedido;
@@ -6,10 +7,13 @@ import com.artenia.api.entity.Producto;
 import com.artenia.api.repository.DetallePedidoRepository;
 import com.artenia.api.repository.PedidoRepository;
 import com.artenia.api.repository.ProductoRepository;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class DetallePedidoService {
@@ -33,6 +37,12 @@ public class DetallePedidoService {
     }
 
     public DetallePedido buscar(Integer id) {
+
+        Objects.requireNonNull(
+            id,
+            "El ID del detalle es obligatorio"
+        );
+
         return repository.findById(id)
             .orElseThrow(() -> new IllegalArgumentException(
                 "Detalle de pedido no encontrado"
@@ -40,11 +50,22 @@ public class DetallePedidoService {
     }
 
     public List<DetallePedido> listarPorPedido(Integer idPedido) {
+
+        Objects.requireNonNull(
+            idPedido,
+            "El ID del pedido es obligatorio"
+        );
+
         return repository.findByPedidoIdPedido(idPedido);
     }
 
     @Transactional
     public DetallePedido guardar(DetallePedido detalle) {
+
+        Objects.requireNonNull(
+            detalle,
+            "Los datos del detalle son obligatorios"
+        );
 
         if (detalle.getPedido() == null ||
             detalle.getPedido().getIdPedido() == null) {
@@ -60,11 +81,18 @@ public class DetallePedidoService {
             throw new IllegalArgumentException("Cantidad no válida");
         }
 
-        Pedido pedido = pedidoRepository.findById(
+        Integer idPedido = Objects.requireNonNull(
             detalle.getPedido().getIdPedido()
-        ).orElseThrow(() -> new IllegalArgumentException(
-            "Pedido no encontrado"
-        ));
+        );
+
+        Integer idProducto = Objects.requireNonNull(
+            detalle.getProducto().getIdProducto()
+        );
+
+        Pedido pedido = pedidoRepository.findById(idPedido)
+            .orElseThrow(() -> new IllegalArgumentException(
+                "Pedido no encontrado"
+            ));
 
         if ("CANCELADO".equals(pedido.getEstadoPedido()) ||
             "ENTREGADO".equals(pedido.getEstadoPedido())) {
@@ -73,12 +101,11 @@ public class DetallePedidoService {
             );
         }
 
-        Producto producto = productoRepository.findById(
-            detalle.getProducto().getIdProducto()
-        ).filter(p -> Boolean.TRUE.equals(p.getEstado()))
-         .orElseThrow(() -> new IllegalArgumentException(
-            "Producto no encontrado o inactivo"
-        ));
+        Producto producto = productoRepository.findById(idProducto)
+            .filter(p -> Boolean.TRUE.equals(p.getEstado()))
+            .orElseThrow(() -> new IllegalArgumentException(
+                "Producto no encontrado o inactivo"
+            ));
 
         detalle.setPedido(pedido);
         detalle.setProducto(producto);
@@ -99,9 +126,12 @@ public class DetallePedidoService {
     @Transactional
     public DetallePedido actualizar(Integer id, DetallePedido datos) {
 
-        DetallePedido detalle = buscar(id);
+        Objects.requireNonNull(
+            datos,
+            "Los datos de actualización son obligatorios"
+        );
 
-        detalle.setPedido(detalle.getPedido());
+        DetallePedido detalle = buscar(id);
 
         if (datos.getProducto() != null &&
             datos.getProducto().getIdProducto() != null) {
@@ -115,6 +145,7 @@ public class DetallePedidoService {
 
     @Transactional
     public void eliminar(Integer id) {
+
         DetallePedido detalle = buscar(id);
         Pedido pedido = detalle.getPedido();
 
@@ -125,11 +156,27 @@ public class DetallePedidoService {
 
     private void actualizarTotales(Pedido pedido) {
 
+        Objects.requireNonNull(
+            pedido,
+            "El pedido es obligatorio para actualizar sus totales"
+        );
+
+        Integer idPedido = Objects.requireNonNull(
+            pedido.getIdPedido(),
+            "El ID del pedido es obligatorio"
+        );
+
         BigDecimal subtotal = repository
-            .findByPedidoIdPedido(pedido.getIdPedido())
+            .findByPedidoIdPedido(idPedido)
             .stream()
-            .map(DetallePedido::getSubtotal)
-            .reduce(BigDecimal.ZERO, BigDecimal::add);
+            .map(detalle -> Objects.requireNonNull(
+                detalle.getSubtotal(),
+                "El subtotal del detalle no puede ser nulo"
+            ))
+            .reduce(
+                BigDecimal.ZERO,
+                (acumulado, valor) -> acumulado.add(valor)
+            );
 
         BigDecimal descuento = pedido.getDescuento() == null
             ? BigDecimal.ZERO

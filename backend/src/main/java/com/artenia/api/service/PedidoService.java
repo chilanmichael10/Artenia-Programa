@@ -1,12 +1,16 @@
+
 package com.artenia.api.service;
 
 import com.artenia.api.entity.Cliente;
 import com.artenia.api.entity.Pedido;
 import com.artenia.api.repository.ClienteRepository;
 import com.artenia.api.repository.PedidoRepository;
+
 import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 @Service
@@ -37,6 +41,12 @@ public class PedidoService {
     }
 
     public Pedido buscar(Integer id) {
+
+        Objects.requireNonNull(
+            id,
+            "El ID del pedido es obligatorio"
+        );
+
         return repository.findById(id)
             .orElseThrow(() -> new IllegalArgumentException(
                 "Pedido no encontrado"
@@ -44,10 +54,21 @@ public class PedidoService {
     }
 
     public List<Pedido> listarPorCliente(Integer idCliente) {
+
+        Objects.requireNonNull(
+            idCliente,
+            "El ID del cliente es obligatorio"
+        );
+
         return repository.findByClienteIdCliente(idCliente);
     }
 
     public Pedido guardar(Pedido pedido) {
+
+        Objects.requireNonNull(
+            pedido,
+            "Los datos del pedido son obligatorios"
+        );
 
         if (pedido.getCliente() == null ||
             pedido.getCliente().getIdCliente() == null) {
@@ -56,11 +77,14 @@ public class PedidoService {
             );
         }
 
-        Cliente cliente = clienteRepository.findById(
+        Integer idCliente = Objects.requireNonNull(
             pedido.getCliente().getIdCliente()
-        ).orElseThrow(() -> new IllegalArgumentException(
-            "Cliente no encontrado"
-        ));
+        );
+
+        Cliente cliente = clienteRepository.findById(idCliente)
+            .orElseThrow(() -> new IllegalArgumentException(
+                "Cliente no encontrado"
+            ));
 
         if (pedido.getSubtotal() == null ||
             pedido.getSubtotal().signum() < 0) {
@@ -111,6 +135,7 @@ public class PedidoService {
     }
 
     public Pedido cambiarEstado(Integer id, String estado) {
+
         Pedido pedido = buscar(id);
 
         if (estado == null) {

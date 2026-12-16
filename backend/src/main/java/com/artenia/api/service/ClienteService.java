@@ -1,11 +1,15 @@
+
 package com.artenia.api.service;
 
 import com.artenia.api.entity.Cliente;
 import com.artenia.api.entity.Usuario;
 import com.artenia.api.repository.ClienteRepository;
 import com.artenia.api.repository.UsuarioRepository;
+
 import org.springframework.stereotype.Service;
+
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class ClienteService {
@@ -26,6 +30,12 @@ public class ClienteService {
     }
 
     public Cliente buscar(Integer id) {
+
+        Objects.requireNonNull(
+            id,
+            "El ID del cliente es obligatorio"
+        );
+
         return repository.findById(id)
             .orElseThrow(() -> new IllegalArgumentException(
                 "Cliente no encontrado"
@@ -33,6 +43,12 @@ public class ClienteService {
     }
 
     public Cliente buscarPorUsuario(Integer idUsuario) {
+
+        Objects.requireNonNull(
+            idUsuario,
+            "El ID del usuario es obligatorio"
+        );
+
         return repository.findByUsuarioIdUsuario(idUsuario)
             .orElseThrow(() -> new IllegalArgumentException(
                 "Cliente no encontrado para este usuario"
@@ -41,6 +57,11 @@ public class ClienteService {
 
     public Cliente guardar(Cliente cliente) {
 
+        Objects.requireNonNull(
+            cliente,
+            "Los datos del cliente son obligatorios"
+        );
+
         if (cliente.getUsuario() == null ||
             cliente.getUsuario().getIdUsuario() == null) {
             throw new IllegalArgumentException(
@@ -48,7 +69,9 @@ public class ClienteService {
             );
         }
 
-        Integer idUsuario = cliente.getUsuario().getIdUsuario();
+        Integer idUsuario = Objects.requireNonNull(
+            cliente.getUsuario().getIdUsuario()
+        );
 
         Usuario usuario = usuarioRepository.findById(idUsuario)
             .orElseThrow(() -> new IllegalArgumentException(
@@ -67,6 +90,11 @@ public class ClienteService {
     }
 
     public Cliente actualizar(Integer id, Cliente datos) {
+
+        Objects.requireNonNull(
+            datos,
+            "Los datos de actualización son obligatorios"
+        );
 
         Cliente cliente = buscar(id);
 
