@@ -3,7 +3,8 @@ import {
   Component,
   ChangeDetectionStrategy,
   inject,
-  OnInit
+  OnInit,
+  HostListener
 } from '@angular/core';
 
 import { AuthService, Usuario } from './services/auth.service';
@@ -36,6 +37,7 @@ interface ProductoVista {
   imports: [AdminDashboardComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
+  host: { '[attr.data-season]': 'temaActivo' },
   changeDetection: ChangeDetectionStrategy.Eager
 })
 export class App implements OnInit {
@@ -85,6 +87,27 @@ export class App implements OnInit {
   usuarioActual: Usuario | null = this.authService.obtenerUsuario();
 
   dashboardAbierto = this.usuarioActual?.idRol === 1;
+  modoTema = localStorage.getItem('artenia-tema') || 'automatico';
+
+  get temaActivo(): string {
+    if (this.modoTema !== 'automatico') return this.modoTema;
+
+    const mes = Number(new Date().toLocaleString('en-US', {
+      timeZone: 'America/Guayaquil',
+      month: 'numeric'
+    }));
+
+    if (mes >= 1 && mes <= 4) return 'playera';
+    if (mes >= 6 && mes <= 9) return 'ballenas';
+    if (mes >= 11) return 'navidad';
+
+    return 'clasico';
+  }
+
+  @HostListener('window:artenia-tema-change')
+  actualizarTema(): void {
+    this.modoTema = localStorage.getItem('artenia-tema') || 'automatico';
+  }
 
   // TIENDA
   busqueda = '';

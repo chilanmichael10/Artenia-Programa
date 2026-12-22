@@ -1,11 +1,11 @@
-﻿
-<div class="admin-layout">
+
+<div class="admin-layout" [attr.data-season]="temaActivo">
 
   <aside class="sidebar">
 
     <div class="admin-brand">
       ARTENIA
-      <span>ADMINISTRACIÃ“N</span>
+      <span>ADMINISTRACIÓN</span>
     </div>
 
     <div class="admin-profile">
@@ -16,7 +16,7 @@
       </div>
     </div>
 
-    <span class="menu-title">MENÃš PRINCIPAL</span>
+    <span class="menu-title">MENÚ PRINCIPAL</span>
 
     <nav class="admin-menu">
       @for (item of menu; track item.nombre) {
@@ -29,10 +29,22 @@
       }
     </nav>
 
+    <div class="theme-selector">
+      <label for="artenia-theme">APARIENCIA DEL PANEL</label>
+      <select id="artenia-theme"
+        [value]="modoTema"
+        (change)="cambiarTema($any($event.target).value)">
+        <option value="automatico">Automático por fecha</option>
+        <option value="clasico">Clásico sin temporada</option>
+        <option value="playera">Temporada playera</option>
+        <option value="ballenas">Ballenas jorobadas</option>
+        <option value="navidad">Navidad</option>
+      </select>
+    </div>
     <div class="sidebar-bottom">
-      <button (click)="volver.emit()">â† Volver a la tienda</button>
+      <button (click)="volver.emit()">← Volver a la tienda</button>
       <button class="logout-button" (click)="salir.emit()">
-        â†ª Cerrar sesiÃ³n
+        ↪ Cerrar sesión
       </button>
     </div>
 
@@ -57,9 +69,9 @@
       <section class="welcome-section">
         <div>
           <span class="eyebrow">BIENVENIDA A ARTENIA</span>
-          <h2>Hola, Maritza ðŸ‘‹</h2>
+          <h2>Hola, Maritza 👋</h2>
           <p>
-            Desde aquÃ­ puedes administrar tu tienda,
+            Desde aquí puedes administrar tu tienda,
             organizar tus productos y controlar tus pedidos.
           </p>
         </div>
@@ -70,21 +82,21 @@
         <article class="stat-card">
           <span>PRODUCTOS</span>
           <strong>{{ productos.length }}</strong>
-          <small>CatÃ¡logo cargado</small>
+          <small>Catálogo cargado</small>
         </article>
         <article class="stat-card">
           <span>PEDIDOS</span>
-          <strong>â€”</strong>
+          <strong>—</strong>
           <small>Pedidos por gestionar</small>
         </article>
         <article class="stat-card">
           <span>VENTAS</span>
-          <strong>â€”</strong>
+          <strong>—</strong>
           <small>Resumen comercial</small>
         </article>
         <article class="stat-card">
           <span>INVENTARIO</span>
-          <strong>â€”</strong>
+          <strong>—</strong>
           <small>Existencias disponibles</small>
         </article>
       </section>
@@ -92,8 +104,8 @@
       <section class="management-section">
         <div class="section-title">
           <div>
-            <span class="eyebrow">GESTIÃ“N COMERCIAL</span>
-            <h2>AdministraciÃ³n de tu tienda</h2>
+            <span class="eyebrow">GESTIÓN COMERCIAL</span>
+            <h2>Administración de tu tienda</h2>
           </div>
         </div>
         <div class="management-grid">
@@ -104,14 +116,14 @@
               <span class="management-icon">{{ item.icono }}</span>
               <strong>{{ item.nombre }}</strong>
               <small>Administrar {{ item.nombre.toLowerCase() }}</small>
-              <span class="management-arrow">â†’</span>
+              <span class="management-arrow">→</span>
             </button>
           }
         </div>
       </section>
 
       <section class="admin-note">
-        <strong>AdministraciÃ³n ARTENIA</strong>
+        <strong>Administración ARTENIA</strong>
         <p>Control comercial de productos, pedidos e inventario.</p>
       </section>
 
@@ -120,7 +132,7 @@
       <section class="products-section">
         <div class="products-heading">
           <div>
-            <span class="eyebrow">CATÃLOGO COMERCIAL</span>
+            <span class="eyebrow">CATÁLOGO COMERCIAL</span>
             <h2>Productos ARTENIA</h2>
             <p>Administra tus accesorios, precios y rentabilidad.</p>
           </div>
@@ -143,12 +155,12 @@
             <small>Productos registrados</small>
           </article>
           <article>
-            <span>REFERENCIAS EN CATÃLOGO</span>
+            <span>REFERENCIAS EN CATÁLOGO</span>
             <strong>{{ productos.length }}</strong>
             <small>Accesorios registrados</small>
           </article>
           <article>
-            <span>GESTIÃ“N COMERCIAL</span>
+            <span>GESTIÓN COMERCIAL</span>
             <strong>ARTENIA</strong>
             <small>Control de productos</small>
           </article>
@@ -158,7 +170,7 @@
           <section class="product-form">
             <div class="form-heading">
               <div>
-                <span class="eyebrow">INFORMACIÃ“N COMERCIAL</span>
+                <span class="eyebrow">INFORMACIÓN COMERCIAL</span>
                 <h3>
                   {{ productoEditando !== null ? 'Editar producto' : 'Registrar nuevo producto' }}
                 </h3>
@@ -167,7 +179,7 @@
                 type="button"
                 class="close-button"
                 (click)="cancelarFormulario()">
-                Ã—
+                ×
               </button>
             </div>
 
@@ -184,9 +196,9 @@
                 </div>
 
                 <div class="form-field">
-                  <label>CategorÃ­a</label>
+                  <label>Categoría</label>
                   <select name="categoria" [(ngModel)]="formulario.categoria">
-                    <option [ngValue]="null">Seleccionar categorÃ­a</option>
+                    <option [ngValue]="null">Seleccionar categoría</option>
                     @for (categoria of categorias; track categoria.idCategoria) {
                       <option [ngValue]="categoria">{{ categoria.nombre }}</option>
                     }
@@ -202,11 +214,11 @@
                     min="0.01"
                     step="0.01"
                     required>
-                  <small>Valor que pagarÃ¡ el cliente.</small>
+                  <small>Valor que pagará el cliente.</small>
                 </div>
 
                 <div class="form-field">
-                  <label>Costo de adquisiciÃ³n ($)</label>
+                  <label>Costo de adquisición ($)</label>
                   <input
                     type="number"
                     name="costo"
@@ -217,22 +229,22 @@
                 </div>
 
                 <div class="form-field full-width">
-                  <label>DescripciÃ³n</label>
+                  <label>Descripción</label>
                   <textarea
                     name="descripcion"
                     [(ngModel)]="formulario.descripcion"
                     rows="3"
-                    placeholder="Describe las caracterÃ­sticas del accesorio"></textarea>
+                    placeholder="Describe las características del accesorio"></textarea>
                 </div>
 
                 <div class="form-field full-width">
-                  <label>URL de la fotografÃ­a</label>
+                  <label>URL de la fotografía</label>
                   <input
                     type="url"
                     name="imagenUrl"
                     [(ngModel)]="formulario.imagenUrl"
                     placeholder="https://...">
-                  <small>En esta etapa utilizamos una direcciÃ³n de imagen. DespuÃ©s implementaremos la carga directa.</small>
+                  <small>En esta etapa utilizamos una dirección de imagen. Después implementaremos la carga directa.</small>
                 </div>
               </div>
 
@@ -271,26 +283,26 @@
           <div class="catalog-heading">
             <div>
               <span class="eyebrow">INVENTARIO COMERCIAL</span>
-              <h3>Tu colecciÃ³n de productos</h3>
+              <h3>Tu colección de productos</h3>
               <p>Consulta los costos, precios y rentabilidad de cada accesorio.</p>
             </div>
             <button
               class="secondary-button"
               (click)="cargarProductos()"
               [disabled]="cargando">
-              â†» Actualizar catÃ¡logo
+              ↻ Actualizar catálogo
             </button>
           </div>
 
           @if (cargando) {
             <div class="catalog-state">
-              <span>â—‡</span>
+              <span>◇</span>
               <p>Cargando productos...</p>
             </div>
           } @else if (productos.length === 0) {
             <div class="catalog-state">
-              <span>â—‡</span>
-              <h3>Tu catÃ¡logo estÃ¡ esperando</h3>
+              <span>◇</span>
+              <h3>Tu catálogo está esperando</h3>
               <p>Registra tu primer accesorio para comenzar.</p>
               <button class="primary-button" (click)="abrirFormulario()">
                 + Registrar producto
@@ -305,8 +317,8 @@
                       <img [src]="producto.imagenUrl" [alt]="producto.nombre">
                     } @else {
                       <div class="admin-no-image">
-                        <span>â—‡</span>
-                        <small>Sin fotografÃ­a</small>
+                        <span>◇</span>
+                        <small>Sin fotografía</small>
                       </div>
                     }
                     <span class="product-status">ACTIVO</span>
@@ -314,11 +326,11 @@
 
                   <div class="admin-product-content">
                     <span class="admin-product-category">
-                      {{ producto.categoria?.nombre || 'Sin categorÃ­a' }}
+                      {{ producto.categoria?.nombre || 'Sin categoría' }}
                     </span>
                     <h4>{{ producto.nombre }}</h4>
                     <p class="admin-product-description">
-                      {{ producto.descripcion || 'Sin descripciÃ³n registrada.' }}
+                      {{ producto.descripcion || 'Sin descripción registrada.' }}
                     </p>
 
                     <div class="admin-price-grid">
@@ -355,7 +367,7 @@
                       <button
                         class="edit-button"
                         (click)="editarProducto(producto)">
-                        âœŽ Editar
+                        ✎ Editar
                       </button>
                       <button
                         class="delete-button"
@@ -371,19 +383,19 @@
         </section>
       </section>
 
-    } @else if (seccionActual === 'CategorÃ­as') {
+    } @else if (seccionActual === 'Categorías') {
 
       <section class="products-section">
         <div class="products-heading">
           <div>
-            <span class="eyebrow">ORGANIZACIÃ“N COMERCIAL</span>
-            <h2>Administrar categorÃ­as</h2>
+            <span class="eyebrow">ORGANIZACIÓN COMERCIAL</span>
+            <h2>Administrar categorías</h2>
             <p>Organiza los accesorios de ARTENIA por tipo y estilo.</p>
           </div>
           <button
             class="primary-button"
             (click)="abrirFormularioCategoria()">
-            + Nueva categorÃ­a
+            + Nueva categoría
           </button>
         </div>
 
@@ -398,20 +410,20 @@
           <section class="product-form">
             <div class="form-heading">
               <h3>
-                {{ categoriaEditando !== null ? 'Editar categorÃ­a' : 'Registrar categorÃ­a' }}
+                {{ categoriaEditando !== null ? 'Editar categoría' : 'Registrar categoría' }}
               </h3>
               <button
                 type="button"
                 class="close-button"
                 (click)="cancelarFormularioCategoria()">
-                Ã—
+                ×
               </button>
             </div>
 
             <form (ngSubmit)="guardarCategoria()">
               <div class="form-grid">
                 <div class="form-field">
-                  <label>Nombre de la categorÃ­a *</label>
+                  <label>Nombre de la categoría *</label>
                   <input
                     type="text"
                     name="nombreCategoria"
@@ -420,12 +432,12 @@
                     required>
                 </div>
                 <div class="form-field">
-                  <label>DescripciÃ³n</label>
+                  <label>Descripción</label>
                   <input
                     type="text"
                     name="descripcionCategoria"
                     [(ngModel)]="formularioCategoria.descripcion"
-                    placeholder="Describe esta categorÃ­a">
+                    placeholder="Describe esta categoría">
                 </div>
               </div>
 
@@ -443,8 +455,8 @@
                   {{ guardandoCategoria
                     ? 'Guardando...'
                     : categoriaEditando !== null
-                      ? 'Actualizar categorÃ­a'
-                      : 'Guardar categorÃ­a' }}
+                      ? 'Actualizar categoría'
+                      : 'Guardar categoría' }}
                 </button>
               </div>
             </form>
@@ -453,22 +465,22 @@
 
         <section class="products-table-section">
           <div class="table-heading">
-            <h3>CategorÃ­as registradas</h3>
+            <h3>Categorías registradas</h3>
             <button
               class="secondary-button"
               (click)="cargarCategoriasAdmin()"
               [disabled]="cargandoCategorias">
-              â†» Actualizar
+              ↻ Actualizar
             </button>
           </div>
 
           @if (cargandoCategorias) {
-            <p class="empty-message">Cargando categorÃ­as...</p>
+            <p class="empty-message">Cargando categorías...</p>
           } @else if (categoriasAdmin.length === 0) {
             <div class="empty-message">
-              <span>â—‡</span>
-              <h3>No hay categorÃ­as registradas</h3>
-              <p>Registra la primera categorÃ­a de ARTENIA.</p>
+              <span>◇</span>
+              <h3>No hay categorías registradas</h3>
+              <p>Registra la primera categoría de ARTENIA.</p>
             </div>
           } @else {
             <div class="table-responsive">
@@ -476,7 +488,7 @@
                 <thead>
                   <tr>
                     <th>Nombre</th>
-                    <th>DescripciÃ³n</th>
+                    <th>Descripción</th>
                     <th>Estado</th>
                     <th>Acciones</th>
                   </tr>
@@ -485,7 +497,7 @@
                   @for (categoria of categoriasAdmin; track categoria.idCategoria) {
                     <tr>
                       <td><strong>{{ categoria.nombre }}</strong></td>
-                      <td>{{ categoria.descripcion || 'Sin descripciÃ³n' }}</td>
+                      <td>{{ categoria.descripcion || 'Sin descripción' }}</td>
                       <td>
                         <span
                           [class.category-active]="categoria.estado"
@@ -536,7 +548,7 @@
             class="secondary-button"
             (click)="cargarInventario(); cargarMovimientos()"
             [disabled]="cargandoInventario || cargandoMovimientos">
-            â†» Actualizar inventario
+            ↻ Actualizar inventario
           </button>
         </div>
 
@@ -578,7 +590,7 @@
 
             <div class="form-heading">
               <div>
-                <span class="eyebrow">CONTROL DE MERCADERÃA</span>
+                <span class="eyebrow">CONTROL DE MERCADERÍA</span>
                 <h3>
                   {{
                     tipoMovimiento === 'ENTRADA'
@@ -594,7 +606,7 @@
                 type="button"
                 class="close-button"
                 (click)="cancelarMovimiento()">
-                Ã—
+                ×
               </button>
             </div>
 
@@ -634,7 +646,7 @@
                     name="motivoMovimiento"
                     [(ngModel)]="formularioMovimiento.motivo"
                     rows="3"
-                    placeholder="Ej. Compra de nueva mercaderÃ­a"
+                    placeholder="Ej. Compra de nueva mercadería"
                     required>
                   </textarea>
                 </div>
@@ -643,7 +655,7 @@
 
               @if (tipoMovimiento === 'AJUSTE') {
                 <small>
-                  El ajuste establecerÃ¡ la cantidad indicada como el nuevo stock total.
+                  El ajuste establecerá la cantidad indicada como el nuevo stock total.
                 </small>
               }
 
@@ -688,9 +700,9 @@
           } @else if (inventarios.length === 0) {
 
             <div class="empty-message">
-              <span>â—‡</span>
+              <span>◇</span>
               <h3>No hay inventarios registrados</h3>
-              <p>Los productos deberÃ¡n tener un registro de inventario.</p>
+              <p>Los productos deberán tener un registro de inventario.</p>
             </div>
 
           } @else {
@@ -703,8 +715,8 @@
                   <tr>
                     <th>Producto</th>
                     <th>Stock actual</th>
-                    <th>Stock mÃ­nimo</th>
-                    <th>UbicaciÃ³n</th>
+                    <th>Stock mínimo</th>
+                    <th>Ubicación</th>
                     <th>Estado</th>
                     <th>Acciones</th>
                   </tr>
@@ -728,7 +740,7 @@
 
                       <td>{{ item.stockMinimo }}</td>
 
-                      <td>{{ item.ubicacion || 'Sin ubicaciÃ³n' }}</td>
+                      <td>{{ item.ubicacion || 'Sin ubicación' }}</td>
 
                       <td>
                         <span
@@ -757,7 +769,7 @@
                             class="edit-button"
                             [disabled]="item.stockActual === 0"
                             (click)="abrirFormularioMovimiento(item, 'SALIDA')">
-                            âˆ’ Salida
+                            − Salida
                           </button>
 
                           <button
@@ -808,7 +820,7 @@
 
                 <thead>
                   <tr>
-                    <th>N.Âº</th>
+                    <th>N.º</th>
                     <th>Producto</th>
                     <th>Movimiento</th>
                     <th>Cantidad</th>
@@ -864,18 +876,18 @@
     } @else {
 
       <section class="module-placeholder">
-        <span class="module-icon">â—‡</span>
+        <span class="module-icon">◇</span>
         <h2>{{ seccionActual }}</h2>
         <p>
-          AquÃ­ construiremos el mÃ³dulo de
+          Aquí construiremos el módulo de
           {{ seccionActual.toLowerCase() }}.
         </p>
         <p>
-          La informaciÃ³n se conectarÃ¡ con el backend
+          La información se conectará con el backend
           y PostgreSQL.
         </p>
         <button (click)="seleccionarSeccion('Resumen')">
-          â† Volver al resumen
+          ← Volver al resumen
         </button>
       </section>
 

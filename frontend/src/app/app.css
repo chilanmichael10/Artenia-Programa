@@ -1,4 +1,4 @@
-﻿/* =====================================================
+/* =====================================================
    ARTENIA | TIENDA PUBLICA
    Identidad: Soft Modern Luxury
    Champagne - Ivory - Nude - Charcoal
@@ -552,17 +552,9 @@ button:not(:disabled) {
 
 /* 9. PIE DE PAGINA */
 
-.footer {
-  text-align: center;
-  background: #302c26;
-  color: #f8f5ef;
-  padding: 55px 20px;
-}
 
-.footer-brand {
-  font-size: 27px;
-  color: #f8f5ef;
-}
+
+
 
 .footer-brand span {
   color: #dfc795;
@@ -1062,4 +1054,555 @@ button:not(:disabled) {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* ARTENIA | TEMAS GLOBALES */
+
+:host {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+:host::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .09;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Elementos principales de la tienda */
+
+:host([data-season="playera"]) .header,
+:host([data-season="ballenas"]) .header,
+:host([data-season="navidad"]) .header {
+  border-bottom: 2px solid var(--season-accent);
+}
+
+:host([data-season="playera"]) .top-message {
+  background: var(--season-primary);
+  color: white;
+}
+
+:host([data-season="ballenas"]) .top-message {
+  background: var(--season-primary);
+  color: white;
+}
+
+:host([data-season="navidad"]) .top-message {
+  background: linear-gradient(90deg,#174b35,#a52e3b);
+  color: white;
+}
+
+:host([data-season="playera"]) .primary-button,
+:host([data-season="playera"]) .login-button {
+  background: var(--season-primary);
+  border-color: var(--season-primary);
+  color: white;
+}
+
+:host([data-season="ballenas"]) .primary-button,
+:host([data-season="ballenas"]) .login-button {
+  background: var(--season-primary);
+  border-color: var(--season-primary);
+  color: white;
+}
+
+:host([data-season="navidad"]) .primary-button,
+:host([data-season="navidad"]) .login-button {
+  background: var(--season-secondary);
+  border-color: var(--season-secondary);
+  color: white;
+}
+
+:host([data-season="playera"]) .eyebrow,
+:host([data-season="ballenas"]) .eyebrow,
+:host([data-season="navidad"]) .eyebrow {
+  color: var(--season-primary);
+}
+
+/* Animación navideña */
+:host([data-season="navidad"]) .hero {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host *,
+  :host *::before,
+  :host *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ARTENIA | NIEVE GLOBAL NAVIDEÑA */
+
+:host([data-season="navidad"])::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: .48;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 80px 120px, #fff 98%, transparent),
+    radial-gradient(4px 4px at 160px 70px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 220px 180px, #fff 98%, transparent);
+  background-size: 260px 260px;
+  animation: artenia-snowfall 12s linear infinite;
+}
+
+@keyframes artenia-snowfall {
+  from {
+    background-position: 0 -260px;
+  }
+  to {
+    background-position: 70px 780px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([data-season="navidad"])::after {
+    animation: none;
+  }
+}
+
+
+/* REDES SOCIALES ARTENIA */
+
+.footer-social {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.footer-social > span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+
+
+.social-link svg {
+  width: 23px;
+  height: 23px;
+}
+
+
+
+@media(prefers-reduced-motion:reduce) {
+  .social-link {
+    transition: none;
+  }
+}
+
+
+/* ARTENIA | IDENTIDAD ESTACIONAL DEL FOOTER */
+
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  background: #302c26;
+  color: #f8f5ef;
+  padding: 55px 7% 30px;
+  border-top: 3px solid var(--season-accent, #b99a70);
+  transition: background .4s ease, color .4s ease;
+}
+
+.footer > * {
+  position: relative;
+  z-index: 2;
+}
+
+.footer-brand {
+  font-family: Georgia,serif;
+  font-size: 30px;
+  letter-spacing: 4px;
+  color: #f8f5ef;
+}
+
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  color: inherit;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.social-link:hover {
+  background: rgba(255,255,255,.28);
+  transform: translateY(-4px) scale(1.12);
+}
+
+/* PLAYERA */
+:host([data-season="playera"]) .footer {
+  --season-accent: #ffe08a;
+  background: linear-gradient(125deg,#e96f69,#f3a45c,#16a6a0);
+  color: white;
+}
+
+:host([data-season="playera"]) .footer::before {
+  content: "☀";
+  position: absolute;
+  z-index: 1;
+  right: 8%;
+  top: 5%;
+  color: rgba(255,255,255,.18);
+  font-size: 130px;
+}
+
+/* BALLENAS */
+:host([data-season="ballenas"]) .footer {
+  --season-accent: #d8c49b;
+  background: linear-gradient(125deg,#123f60,#176d8b,#45a9b4);
+  color: white;
+}
+
+:host([data-season="ballenas"]) .footer::before {
+  content: "≈  ◇  ≈";
+  position: absolute;
+  z-index: 1;
+  right: 6%;
+  bottom: 8%;
+  color: rgba(255,255,255,.16);
+  font-size: 65px;
+}
+
+/* NAVIDAD */
+:host([data-season="navidad"]) .footer {
+  --season-accent: #d9b66d;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(221,190,113,.22),transparent 25%),
+    linear-gradient(125deg,#123d2c,#205638 55%,#8e2638);
+  color: #fff9e9;
+  border-top: 5px solid #c6a45b;
+}
+
+:host([data-season="navidad"]) .footer::before {
+  content: "✦  ❄  ✧  ❄  ✦";
+  position: absolute;
+  z-index: 1;
+  right: 5%;
+  top: 8%;
+  color: rgba(255,239,196,.32);
+  font-size: 38px;
+  letter-spacing: 12px;
+}
+
+:host([data-season="navidad"]) .footer-brand {
+  color: #f0d28c;
+}
+
+:host([data-season="navidad"]) .social-link {
+  border-color: #d9b66d;
+  color: #f8e7bd;
+}
+
+:host([data-season="navidad"]) .footer p {
+  color: #f4ead8;
+}
+
+/* CLASICO ARTENIA */
+:host([data-season="clasico"]) .footer {
+  --season-accent: #b99a70;
+  background: linear-gradient(125deg,#342f29,#51434a);
+  color: #faf7f3;
+}
+
+:host([data-season="clasico"]) .footer-brand {
+  color: #e3cda9;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px) {
+  .footer {
+    padding: 42px 20px 25px;
+  }
+
+  .footer-brand {
+    font-size: 25px;
+  }
+}
+
+
+/* ==========================================
+   ARTENIA | FONDOS OFICIALES DE TEMPORADA
+   Aplicación global en la tienda pública
+========================================== */
+
+/* Base: identidad Soft Modern Luxury */
+:host {
+  --season-primary: #bd8799;
+  --season-secondary: #ead5dc;
+  --season-accent: #b99a70;
+  --season-background: #faf7f3;
+  --season-text: #51434a;
+  background-color: var(--season-background);
+  color: var(--season-text);
+}
+
+:host::before {
+  background-image: url('/images/artenia-fondo-clasico.png');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: .13;
+  transition: opacity .4s ease;
+}
+
+/* CLÁSICO */
+:host([data-season="clasico"]) {
+  --season-primary: #bd8799;
+  --season-secondary: #ead5dc;
+  --season-accent: #b99a70;
+  --season-background: #faf7f3;
+  --season-text: #51434a;
+}
+
+/* PLAYERA */
+
+
+:host([data-season="playera"])::before {
+  background-image: url('/images/artenia-fondo-playera.png');
+}
+
+/* BALLENAS */
+
+
+:host([data-season="ballenas"])::before {
+  background-image: url('/images/artenia-fondo-ballenas.png');
+}
+
+/* NAVIDAD */
+
+
+:host([data-season="navidad"])::before {
+  background-image: url('/images/artenia-fondo-navidad.png');
+}
+
+/* Aplicación de la paleta a la página principal */
+main {
+  background-color: var(--season-background);
+  transition: background-color .4s ease;
+}
+
+.hero {
+  border-color: var(--season-accent);
+  transition: border-color .4s ease;
+}
+
+.hero .eyebrow,
+.categories-section .eyebrow,
+.products-section .eyebrow,
+.brand-section .eyebrow {
+  color: var(--season-primary);
+}
+
+.category-button.active {
+  background: var(--season-primary);
+  border-color: var(--season-primary);
+  color: white;
+}
+
+.add-button {
+  background: var(--season-secondary);
+  border-color: var(--season-primary);
+  color: var(--season-text);
+}
+
+.add-button:hover {
+  background: var(--season-primary);
+  color: white;
+}
+
+.product-count {
+  color: var(--season-primary);
+}
+
+/* Pie de página con identidad de cada temporada */
+.footer {
+  border-top-color: var(--season-accent);
+}
+
+/* Visibilidad y lectura */
+.footer-brand,
+.footer-social,
+.footer p {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 760px) {
+  :host::before {
+    background-position: center;
+    opacity: .10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host::before {
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   ARTENIA | MARCAS DE AGUA VISIBLES
+========================================== */
+
+/* Mejorar la capa global */
+:host::before {
+  z-index: 0;
+  opacity: .22;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Mantener el contenido por encima de la imagen */
+:host > header,
+:host > main,
+:host > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Evitar que el fondo principal tape la marca de agua */
+main {
+  background-color: transparent !important;
+}
+
+/* SECCIÓN DE MARCA: IMAGEN ESTACIONAL VISIBLE */
+:host([data-season="clasico"]) .brand-section {
+  background:
+    linear-gradient(rgba(250,247,243,.78),rgba(250,247,243,.78)),
+    url('/images/artenia-fondo-clasico.png') center/cover no-repeat;
+}
+
+:host([data-season="playera"]) .brand-section {
+  background:
+    linear-gradient(rgba(255,248,236,.76),rgba(255,248,236,.76)),
+    url('/images/artenia-fondo-playera.png') center/cover no-repeat;
+}
+
+:host([data-season="ballenas"]) .brand-section {
+  background:
+    linear-gradient(rgba(239,247,250,.73),rgba(239,247,250,.73)),
+    url('/images/artenia-fondo-ballenas.png') center/cover no-repeat;
+}
+
+:host([data-season="navidad"]) .brand-section {
+  background:
+    linear-gradient(rgba(250,245,237,.73),rgba(250,245,237,.73)),
+    url('/images/artenia-fondo-navidad.png') center/cover no-repeat;
+}
+
+/* Mantener legibilidad */
+.brand-section {
+  position: relative;
+  isolation: isolate;
+  background-position: center;
+  background-size: cover;
+}
+
+.brand-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Transición elegante */
+.brand-section {
+  transition: background .4s ease;
+}
+
+
+/* ARTENIA | COLORES OFICIALES DE REDES SOCIALES */
+
+.footer .social-link.facebook {
+  color: #1877F2 !important;
+  background: #ffffff !important;
+  border-color: #1877F2 !important;
+}
+
+.footer .social-link.instagram {
+  color: #ffffff !important;
+  background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5) !important;
+  border-color: transparent !important;
+}
+
+.footer .social-link.tiktok {
+  color: #ffffff !important;
+  background: #111111 !important;
+  border-color: #111111 !important;
+}
+
+.footer .social-link.whatsapp {
+  color: #ffffff !important;
+  background: #25D366 !important;
+  border-color: #25D366 !important;
+}
+
+.footer .social-link {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.footer .social-link:hover {
+  transform: translateY(-4px) scale(1.12);
+  box-shadow: 0 5px 14px rgba(0,0,0,.18);
+}
+
+.footer .social-link svg {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
+
+/* ARTENIA | CORRECCION VISIBILIDAD BOTON AGREGAR */
+.products-section .product-card .add-button {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  font-weight: 600;
+  opacity: 1;
+  visibility: visible;
+}
+
+.products-section .product-card .add-button:hover {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
 }

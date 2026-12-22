@@ -1,4 +1,4 @@
-﻿import { finalize, timeout } from 'rxjs';
+import { finalize, timeout } from 'rxjs';
 
 import { CommonModule } from '@angular/common';
 
@@ -30,7 +30,7 @@ import {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './admin-dashboard.html',
-  styleUrl: './admin-dashboard.css',
+  styleUrls: ['./admin-dashboard.css', './admin-theme.css'],
   changeDetection: ChangeDetectionStrategy.Eager
 })
 export class AdminDashboardComponent {
@@ -42,16 +42,40 @@ export class AdminDashboardComponent {
   @Output() volver = new EventEmitter<void>();
 
   seccionActual: string = 'Resumen';
+  modoTema: string = localStorage.getItem('artenia-tema') || 'automatico';
+
+  get temaActivo(): string {
+    if (this.modoTema !== 'automatico') return this.modoTema;
+
+    const mes = new Date().toLocaleString('en-US', {
+      timeZone: 'America/Guayaquil',
+      month: 'numeric'
+    });
+
+    const numero = Number(mes);
+
+    if (numero >= 1 && numero <= 4) return 'playera';
+    if (numero >= 6 && numero <= 9) return 'ballenas';
+    if (numero >= 11) return 'navidad';
+
+    return 'clasico';
+  }
+
+  cambiarTema(modo: string): void {
+    this.modoTema = modo;
+    localStorage.setItem('artenia-tema', modo);
+    window.dispatchEvent(new Event('artenia-tema-change'));
+  }
 
   menu = [
-    { nombre: 'Resumen', icono: 'âŒ‚' },
-    { nombre: 'Productos', icono: 'â—‡' },
-    { nombre: 'CategorÃ­as', icono: 'â–¦' },
-    { nombre: 'Pedidos', icono: 'â–¤' },
-    { nombre: 'Inventario', icono: 'â–£' },
+    { nombre: 'Resumen', icono: '⌂' },
+    { nombre: 'Productos', icono: '◇' },
+    { nombre: 'Categorías', icono: '▦' },
+    { nombre: 'Pedidos', icono: '▤' },
+    { nombre: 'Inventario', icono: '▣' },
     { nombre: 'Ventas', icono: '$' },
-    { nombre: 'Clientes', icono: 'â™™' },
-    { nombre: 'Reportes', icono: 'â–¥' }
+    { nombre: 'Clientes', icono: '♙' },
+    { nombre: 'Reportes', icono: '▥' }
   ];
 
   productos: Producto[] = [];
@@ -121,7 +145,7 @@ formularioMovimiento = {
     this.cargarCategorias();
   }
 
-  if (nombre === 'CategorÃ­as') {
+  if (nombre === 'Categorías') {
     this.cargarCategoriasAdmin();
   }
 
@@ -147,22 +171,22 @@ formularioMovimiento = {
       next: respuesta => {
         this.categoriasAdmin = respuesta;
 
-        // Actualiza tambiÃ©n las categorÃ­as del formulario de productos.
+        // Actualiza también las categorías del formulario de productos.
         this.categorias = respuesta.filter(
           categoria => categoria.estado === true
         );
 
         console.log(
-          'CategorÃ­as actualizadas:',
+          'Categorías actualizadas:',
           respuesta.length
         );
       },
       error: error => {
         this.error = error.name === 'TimeoutError'
-          ? 'La consulta de categorÃ­as tardÃ³ demasiado.'
-          : 'No se pudieron cargar las categorÃ­as.';
+          ? 'La consulta de categorías tardó demasiado.'
+          : 'No se pudieron cargar las categorías.';
 
-        console.error('Error al cargar categorÃ­as:', error);
+        console.error('Error al cargar categorías:', error);
       }
     });
 }
@@ -197,7 +221,7 @@ formularioMovimiento = {
   const nombre = this.formularioCategoria.nombre.trim();
 
   if (!nombre) {
-    this.error = 'El nombre de la categorÃ­a es obligatorio.';
+    this.error = 'El nombre de la categoría es obligatorio.';
     return;
   }
 
@@ -229,8 +253,8 @@ formularioMovimiento = {
   ).subscribe({
     next: () => {
       this.mensaje = estabaEditando
-        ? 'CategorÃ­a actualizada correctamente.'
-        : 'CategorÃ­a registrada correctamente.';
+        ? 'Categoría actualizada correctamente.'
+        : 'Categoría registrada correctamente.';
 
       this.mostrarFormularioCategoria = false;
       this.categoriaEditando = null;
@@ -245,11 +269,11 @@ formularioMovimiento = {
     },
     error: error => {
       this.error = error.name === 'TimeoutError'
-        ? 'La operaciÃ³n tardÃ³ demasiado.'
+        ? 'La operación tardó demasiado.'
         : error.error?.message ||
-          'No se pudo guardar la categorÃ­a.';
+          'No se pudo guardar la categoría.';
 
-      console.error('Error al guardar categorÃ­a:', error);
+      console.error('Error al guardar categoría:', error);
     }
   });
 }
@@ -268,16 +292,16 @@ formularioMovimiento = {
   ).subscribe({
     next: () => {
       this.mensaje = nuevoEstado
-        ? 'CategorÃ­a reactivada correctamente.'
-        : 'CategorÃ­a desactivada correctamente.';
+        ? 'Categoría reactivada correctamente.'
+        : 'Categoría desactivada correctamente.';
 
       this.cargarCategoriasAdmin();
     },
     error: error => {
       this.error = error.name === 'TimeoutError'
-        ? 'La operaciÃ³n tardÃ³ demasiado.'
+        ? 'La operación tardó demasiado.'
         : error.error?.message ||
-          'No se pudo cambiar el estado de la categorÃ­a.';
+          'No se pudo cambiar el estado de la categoría.';
 
       console.error('Error al cambiar estado:', error);
     }
@@ -316,7 +340,7 @@ formularioMovimiento = {
         this.productos = respuesta;
 
         console.log(
-          'CatÃ¡logo actualizado:',
+          'Catálogo actualizado:',
           this.productos.length,
           'productos'
         );
@@ -326,11 +350,11 @@ formularioMovimiento = {
       error: error => {
 
         this.error = error.name === 'TimeoutError'
-          ? 'La consulta tardÃ³ demasiado. Intenta nuevamente.'
+          ? 'La consulta tardó demasiado. Intenta nuevamente.'
           : 'No se pudieron cargar los productos. Verifica el servidor.';
 
         console.error(
-          'Error al actualizar catÃ¡logo:',
+          'Error al actualizar catálogo:',
           error
         );
 
@@ -352,8 +376,8 @@ formularioMovimiento = {
         );
       },
       error: error => {
-        this.error = 'No se pudieron cargar las categorÃ­as.';
-        console.error('Error al cargar categorÃ­as:', error);
+        this.error = 'No se pudieron cargar las categorías.';
+        console.error('Error al cargar categorías:', error);
       }
     });
 }
@@ -435,7 +459,7 @@ formularioMovimiento = {
       error: error => {
         this.guardando = false;
         this.error = error.status === 403
-          ? 'No tienes permisos de administrador para esta operaciÃ³n.'
+          ? 'No tienes permisos de administrador para esta operación.'
           : 'No se pudo guardar el producto. Revisa los datos y el servidor.';
 
         console.error('Error al guardar producto:', error);
@@ -449,7 +473,7 @@ formularioMovimiento = {
     }
 
     const confirmar = window.confirm(
-      `Â¿Deseas desactivar el producto "${producto.nombre}"?`
+      `¿Deseas desactivar el producto "${producto.nombre}"?`
     );
 
     if (!confirmar) {
@@ -479,7 +503,7 @@ formularioMovimiento = {
   }
 
   // =====================================
-// GESTIÃ“N DE INVENTARIO
+// GESTIÓN DE INVENTARIO
 // =====================================
 
 cargarInventario(): void {
@@ -566,7 +590,7 @@ registrarMovimiento(): void {
     !Number.isInteger(this.formularioMovimiento.cantidad) ||
     this.formularioMovimiento.cantidad <= 0
   ) {
-    this.error = 'La cantidad debe ser un nÃºmero entero mayor que cero.';
+    this.error = 'La cantidad debe ser un número entero mayor que cero.';
     return;
   }
 

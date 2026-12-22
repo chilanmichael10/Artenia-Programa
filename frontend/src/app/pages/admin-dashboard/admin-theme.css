@@ -1,0 +1,446 @@
+:host {
+  --art-rose: #bd8799;
+  --art-pink: #ead5dc;
+  --art-gold: #b99a70;
+  --art-ivory: #faf7f3;
+  --art-ink: #51434a;
+  display: block;
+}
+
+.admin-layout {
+  background: var(--art-ivory);
+  color: var(--art-ink);
+  position: relative;
+  isolation: isolate;
+}
+
+.admin-layout::before {
+  content: "ARTENIA";
+  position: fixed;
+  right: 3%;
+  bottom: 5%;
+  z-index: -1;
+  color: rgba(189,135,153,.055);
+  font: 700 clamp(65px,13vw,170px) Georgia,serif;
+  letter-spacing: .12em;
+  pointer-events: none;
+}
+
+.sidebar {
+  background: linear-gradient(165deg,#f8edf0,#ead8df 65%,#e5d2d0);
+  color: #51434a;
+  border-right: 1px solid #ddc5ce;
+  box-shadow: 3px 0 18px rgba(100,65,78,.06);
+}
+
+.admin-brand,
+.admin-brand span {
+  color: #956b7c;
+}
+
+.admin-profile {
+  border-color: rgba(185,154,112,.35);
+}
+
+.admin-profile strong,
+.admin-profile small,
+.admin-menu button,
+.sidebar-bottom button {
+  color: #594650;
+}
+
+.profile-avatar,
+.small-avatar {
+  background: linear-gradient(135deg,#d9b8c4,#b88799);
+  color: white;
+}
+
+.admin-menu button:hover,
+.sidebar-bottom button:hover {
+  background: rgba(255,255,255,.65);
+  color: #956b7c;
+  border-color: #d8b8c5;
+}
+
+.admin-menu button.active {
+  background: linear-gradient(110deg,#bd8799,#d5b1bc);
+  color: white;
+  border-color: #bd8799;
+  box-shadow: 0 4px 12px rgba(140,91,110,.16);
+}
+
+.admin-main {
+  background: var(--art-ivory);
+  color: var(--art-ink);
+}
+
+.admin-header,
+.welcome-section,
+.stat-card,
+.management-card,
+.admin-note,
+.module-placeholder,
+.product-form,
+.products-catalog,
+.products-table-section,
+.product-summary article {
+  background-color: rgba(255,255,255,.94);
+  border-color: #eadde0;
+}
+
+.admin-header h1,
+.welcome-section h2,
+.products-heading h2,
+.table-heading h3 {
+  color: #755665;
+}
+
+.eyebrow {
+  color: #a67b8c;
+}
+
+.welcome-section {
+  background: linear-gradient(120deg,#fff,#f5e8ec);
+  border-left-color: var(--art-rose);
+}
+
+.stat-card:hover,
+.management-card:hover {
+  border-color: #d2aeba;
+  box-shadow: 0 8px 22px rgba(130,83,103,.09);
+}
+
+.admin-main input,
+.admin-main select,
+.admin-main textarea {
+  border-color: #e3d3d9;
+  background: white;
+  color: var(--art-ink);
+}
+
+.admin-main input:focus,
+.admin-main select:focus,
+.admin-main textarea:focus {
+  border-color: var(--art-rose);
+  outline-color: rgba(189,135,153,.2);
+}
+
+.save-button,
+.primary-button,
+.admin-main button[type="submit"] {
+  background: #b78396;
+  border-color: #b78396;
+  color: white;
+}
+
+.save-button:hover,
+.primary-button:hover {
+  background: #956b7c;
+}
+
+.cancel-button {
+  background: #f2e8eb;
+  color: #705363;
+  border-color: #e2cdd5;
+}
+
+.table-responsive {
+  border-color: #eadde0;
+}
+
+.products-table th {
+  background: #f3e8ec;
+  color: #795b6b;
+  border-color: #e7d5dc;
+}
+
+.products-table td {
+  color: #594b52;
+  border-color: #f0e7ea;
+}
+
+.products-table tbody tr:nth-child(even) {
+  background: #fcf8f9;
+}
+
+.products-table tbody tr:hover {
+  background: #f5eaf0;
+}
+
+@media (max-width:760px) {
+  .sidebar {
+    border-bottom-color: #d5b1bc;
+  }
+
+  .admin-main {
+    background: var(--art-ivory);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+/* Selector de apariencia */
+.theme-selector {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid rgba(185,154,112,.3);
+  border-radius: 9px;
+}
+
+.theme-selector label {
+  color: #795b6b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.theme-selector select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #d9c4cd;
+  border-radius: 7px;
+  background: #fff;
+  color: #51434a;
+  font-size: 12px;
+}
+
+/* Paletas estacionales independientes */
+.admin-layout[data-season="playera"] {
+  --art-ivory: #fff8ec;
+  --art-rose: #ef796c;
+  --art-gold: #e8ae45;
+  --art-ink: #365c66;
+}
+
+.admin-layout[data-season="ballenas"] {
+  --art-ivory: #eff7fa;
+  --art-rose: #5798b5;
+  --art-gold: #c6ad7b;
+  --art-ink: #294e68;
+}
+
+.admin-layout[data-season="navidad"] {
+  --art-ivory: #f8f4ed;
+  --art-rose: #a52e3b;
+  --art-gold: #c6a45b;
+  --art-ink: #31533c;
+}
+
+.admin-layout[data-season="clasico"] {
+  --art-ivory: #faf7f3;
+  --art-rose: #bd8799;
+  --art-gold: #b99a70;
+  --art-ink: #51434a;
+}
+
+/* Visibilidad permanente del selector */
+.theme-selector select {
+  color: #51434a !important;
+  background: #fff !important;
+}
+
+.theme-selector select option {
+  color: #51434a !important;
+  background: #fff !important;
+}
+
+/* ===== FONDOS VISUALES ESTACIONALES ===== */
+
+.admin-layout::before {
+  content: none;
+}
+
+.admin-main {
+  position: relative;
+  background-color: var(--art-ivory);
+  background-repeat: no-repeat;
+  background-position: right 35px bottom 35px;
+  background-size: min(38vw, 440px);
+  background-attachment: fixed;
+  transition: background-color .5s ease;
+}
+
+/* NIEVE ANIMADA SOLO EN NAVIDAD */
+.admin-layout[data-season="navidad"] .admin-main::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: .38;
+  background-image:
+    radial-gradient(3px 3px at 20% 20%,white 98%,transparent),
+    radial-gradient(2px 2px at 60% 40%,white 98%,transparent),
+    radial-gradient(3px 3px at 80% 10%,white 98%,transparent),
+    radial-gradient(2px 2px at 40% 70%,white 98%,transparent);
+  background-size: 180px 220px;
+  animation: artenia-snow 12s linear infinite;
+}
+
+@keyframes artenia-snow {
+  from { background-position: 0 -220px; }
+  to { background-position: 0 880px; }
+}
+
+/* ACCESIBILIDAD */
+@media (prefers-reduced-motion: reduce) {
+  .admin-layout[data-season="navidad"] .admin-main::after {
+    animation: none;
+  }
+}
+
+
+/* ==========================================
+   ARTENIA | FONDOS PNG DEL PANEL ADMINISTRATIVO
+========================================== */
+
+/* CLÁSICO */
+.admin-layout[data-season="clasico"] .admin-main {
+  background-image:
+    linear-gradient(rgba(250,247,243,.76),rgba(250,247,243,.76)),
+    url('/images/artenia-fondo-clasico.png') !important;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* PLAYERA */
+.admin-layout[data-season="playera"] .admin-main {
+  background-image:
+    linear-gradient(rgba(255,248,236,.76),rgba(255,248,236,.76)),
+    url('/images/artenia-fondo-playera.png') !important;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* BALLENAS */
+.admin-layout[data-season="ballenas"] .admin-main {
+  background-image:
+    linear-gradient(rgba(239,247,250,.74),rgba(239,247,250,.74)),
+    url('/images/artenia-fondo-ballenas.png') !important;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* NAVIDAD */
+.admin-layout[data-season="navidad"] .admin-main {
+  background-image:
+    linear-gradient(rgba(248,244,237,.74),rgba(248,244,237,.74)),
+    url('/images/artenia-fondo-navidad.png') !important;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* CONSERVAR LEGIBILIDAD DE LAS TARJETAS */
+.admin-main .admin-card,
+.admin-main .stat-card,
+.admin-main .dashboard-card {
+  position: relative;
+}
+
+/* ADAPTACIÓN A DISPOSITIVOS MÓVILES */
+@media (max-width:760px) {
+  .admin-layout .admin-main {
+    background-attachment: scroll;
+    background-position: center;
+  }
+}
+
+
+
+/* CONSOLIDADO DESDE artenia-beach.css */
+.admin-layout[data-season="playera"] .sidebar {
+  background: linear-gradient(160deg,#00a99d,#087e88);
+  color: white;
+  border-color: #ffb46c;
+}
+.admin-layout[data-season="playera"] .sidebar * {
+  color: white;
+}
+.admin-layout[data-season="playera"] .admin-menu button.active {
+  background: #ff916f;
+  border-color: #ffe0a0;
+  color: #503c35;
+}
+
+/* CONSOLIDADO DESDE artenia-whales.css */
+.admin-layout[data-season="ballenas"] .sidebar {
+  background: linear-gradient(160deg,#164c75,#267d9c);
+  color: white;
+  border-color: #a8dce8;
+}
+.admin-layout[data-season="ballenas"] .sidebar * {
+  color: white;
+}
+.admin-layout[data-season="ballenas"] .admin-menu button.active {
+  background: #a8dce8;
+  color: #164c75;
+}
+
+/* CONSOLIDADO DESDE artenia-christmas.css */
+.admin-layout[data-season="navidad"] .sidebar {
+  background: linear-gradient(160deg,#244b3b,#17382c);
+  color: white;
+  border-color: #d8b66b;
+}
+.admin-layout[data-season="navidad"] .sidebar * {
+  color: white;
+}
+.admin-layout[data-season="navidad"] .admin-menu button.active {
+  background: #a52e3b;
+  border-color: #d8b66b;
+  color: white;
+}
+
+/* CONSOLIDADO DESDE season-effects.css */
+.admin-layout {
+  position: relative;
+  isolation: isolate;
+}
+.admin-layout::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  animation: seasonal-fade 1s ease;
+}
+.admin-layout > * {
+  position: relative;
+  z-index: 1;
+}
+.admin-layout[data-season="clasico"]::after {
+  display: none;
+}
+.admin-layout[data-season="navidad"]::after {
+  animation: seasonal-fade 1s ease, christmas-glow 7s ease-in-out infinite alternate;
+}
+@keyframes seasonal-fade {
+  from { opacity: 0; }
+  to { opacity: .12; }
+}
+@keyframes christmas-glow {
+  from { opacity: .08; }
+  to { opacity: .19; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-layout::after { animation: none !important; }
+}
